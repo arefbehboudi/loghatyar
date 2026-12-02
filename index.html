@@ -3,1540 +3,283 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#E4EAF1">
-<title>لغت‌یار، فلش‌کارت لغات انگلیسی</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+<title>باغ لغت</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#E4EAF1; --paper:#FFFDF6; --rule:#CADBEC; --margin:#E2736B; --ink:#1C2A40; --muted:#5E6B80;
-  --line:#C9D3E0; --good:#2F7D55; --bad:#C2533F; --accent:#2C5A8C; --chip:#D6DFEA; --nav:#F5F7FA;
-  --shadow:0 1px 0 rgba(28,42,64,.06), 0 18px 34px -16px rgba(28,42,64,.45);
-  color-scheme:light;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#131A25; --paper:#1F2836; --rule:#2B3850; --margin:#A4514A; --ink:#E8EDF4; --muted:#9AA6B8;
-    --line:#2E3A4C; --good:#5DBB8A; --bad:#E58470; --accent:#86B5EA; --chip:#263245; --nav:#171F2B;
-    --shadow:0 18px 34px -16px rgba(0,0,0,.7);
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#131A25; --paper:#1F2836; --rule:#2B3850; --margin:#A4514A; --ink:#E8EDF4; --muted:#9AA6B8;
-  --line:#2E3A4C; --good:#5DBB8A; --bad:#E58470; --accent:#86B5EA; --chip:#263245; --nav:#171F2B;
-  --shadow:0 18px 34px -16px rgba(0,0,0,.7);
-  color-scheme:dark;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;font-size:16px;line-height:1.7;-webkit-tap-highlight-color:transparent}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.en{font-family:Fraunces,Georgia,"Times New Roman",serif;direction:ltr;unicode-bidi:isolate}
-
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px 8px;max-width:600px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{width:38px;height:38px;border-radius:8px;background:var(--paper);box-shadow:var(--shadow);display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:22px;color:var(--margin);position:relative;overflow:hidden}
-.logo::after{content:"";position:absolute;left:0;right:0;top:26px;height:1px;background:var(--rule)}
-h1{font-size:1.15rem;margin:0;font-weight:800;line-height:1.2}
-.brand p{margin:0;font-size:.78rem;color:var(--muted)}
-.today{font-size:.8rem;color:var(--muted);text-align:left;line-height:1.5}
-.today b{color:var(--ink);font-weight:700}
-
-main{max-width:600px;margin:0 auto;padding:4px 18px calc(92px + env(safe-area-inset-bottom,0px))}
-.view{display:none}
-.view.active{display:block}
-h2{font-size:1.25rem;margin:8px 0 12px;font-weight:800}
-h3{font-size:1rem;margin:0 0 10px;font-weight:700}
-
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
-.chip{border:0;background:var(--chip);border-radius:999px;padding:6px 14px;font-size:.88rem;color:var(--ink)}
-.chip.on{background:var(--ink);color:var(--bg)}
-.counts{display:flex;gap:16px;font-size:.85rem;color:var(--muted);margin-bottom:4px}
-.counts b{color:var(--ink)}
-
-.stage{position:relative;perspective:1400px;height:min(56vh,420px);min-height:300px;margin:10px 0 18px}
-.card{position:absolute;inset:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .25s ease;outline:none}
-.card.enter{animation:enter .28s ease-out}
-@keyframes enter{from{transform:translateY(14px) scale(.98);opacity:.2}to{transform:none;opacity:1}}
-.inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.75,.2,1)}
-.inner.flipped{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px;box-shadow:var(--shadow);
-  background:
-    linear-gradient(var(--margin),var(--margin)) 0 62px/100% 2px no-repeat,
-    linear-gradient(var(--paper),var(--paper)) 0 0/100% 64px no-repeat,
-    repeating-linear-gradient(to bottom,transparent 0 33px,var(--rule) 33px 34px) 0 64px,
-    var(--paper);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 22px 46px;text-align:center}
-.back{transform:rotateY(180deg)}
-.face .corner{position:absolute;top:16px;inset-inline:18px;display:flex;justify-content:space-between;align-items:center}
-.dots{display:flex;gap:5px;direction:ltr}
-.dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted);display:block}
-.dots i.f{background:var(--good);border-color:var(--good)}
-.boxlabel{font-size:.78rem;color:var(--muted)}
-.word{font-size:clamp(2.1rem,10vw,3.3rem);font-weight:700;line-height:1.2;overflow-wrap:anywhere;margin:0}
-.word.fa{font-family:Vazirmatn,Tahoma,sans-serif;font-weight:800;font-size:clamp(1.9rem,8.5vw,2.8rem)}
-.small{font-size:1.05rem;color:var(--muted);margin-bottom:6px}
-.hint{position:absolute;bottom:14px;left:0;right:0;font-size:.8rem;color:var(--muted);margin:0}
-.iconbtn{border:0;background:transparent;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--accent)}
-.iconbtn:active{background:var(--chip)}
-.iconbtn svg{width:24px;height:24px}
-.speakbig{margin-top:14px;background:var(--chip)}
-.star.on{color:#D9A21B}
-.star.on svg{fill:currentColor}
-.stamp{position:absolute;top:84px;padding:4px 12px;border:3px solid;border-radius:6px;font-weight:800;font-size:1.1rem;opacity:0;pointer-events:none;z-index:2;background:var(--paper)}
-.stamp.yes{left:20px;color:var(--good);transform:rotate(-12deg)}
-.stamp.no{right:20px;color:var(--bad);transform:rotate(12deg)}
-
-.actions{display:flex;gap:12px}
-.btn{flex:1;border:0;border-radius:12px;min-height:54px;padding:10px 16px;font-weight:700;font-size:1rem}
-.btn.good{background:var(--good);color:#fff}
-.btn.bad{background:transparent;color:var(--bad);box-shadow:inset 0 0 0 2px var(--bad)}
-.btn.main{background:var(--ink);color:var(--bg)}
-.btn.soft{background:var(--chip);color:var(--ink)}
+/* VOICE: warm, encouraging, a little playful; never noisy.
+   IDEA: a vocabulary garden — every word you know plants one flower; 1000 words, 1000 flowers.
+   PICTURE: a live garden scene at the top that fills with flowers as you practise.
+   COLOUR and TYPE: meadow green, sky, petal pink accent; Vazirmatn for Persian, Fredoka for English words.
+   LAYOUT: one calm column — garden, two big tabs, lesson strip, then the list or the practice card. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f3f8ef,#0f1a14);--card:light-dark(#ffffff,#18271e);--ink:light-dark(#173222,#e6f1e8);--muted:light-dark(#5b7263,#97ad9d);
+ --leaf:light-dark(#2f7a45,#58b878);--leafsoft:light-dark(#dcefdc,#22382a);--petal:light-dark(#e8457a,#ff7aa2);--sun:#ffc93c;--line:light-dark(#dbe7d8,#2a3d31);
+ --shadow:light-dark(0 10px 30px -14px rgba(23,50,34,.35),0 10px 30px -14px rgba(0,0,0,.7))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Vazirmatn,Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--petal);outline-offset:2px}
+.en{font-family:Fredoka,"Segoe UI",sans-serif;direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 40px}
+.garden{position:relative;height:clamp(190px,34vh,260px);margin:0 -16px;overflow:hidden}
+.garden canvas{position:absolute;inset:0;width:100%;height:100%}
+.gtxt{position:absolute;top:14px;right:18px;left:18px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
+h1{margin:0;font-size:34px;line-height:1.05;font-weight:800;color:light-dark(#173222,#f2fbf4)}
+.gtxt p{margin:4px 0 0;font-size:14px;color:light-dark(#2b4a36,#cfe3d5)}
+.count{background:rgba(255,255,255,.88);border-radius:14px;padding:6px 12px;text-align:center;line-height:1.3;color:#173222;box-shadow:0 4px 14px -6px rgba(0,0,0,.3)}
+.count b{display:block;font-size:24px;font-weight:800;color:#c2335f}
+.count span{font-size:13px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--leafsoft);padding:5px;border-radius:16px;margin:-22px 0 16px;position:relative;z-index:2;box-shadow:var(--shadow)}
+.tabs a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:17px}
+.tabs a.on{background:var(--card);color:var(--leaf);box-shadow:0 2px 8px -3px rgba(0,0,0,.25)}
+.tabs svg{width:22px;height:22px}
+.lessons{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;scrollbar-width:none}
+.lessons::-webkit-scrollbar{display:none}
+.ls{flex:none;scroll-snap-align:start;width:64px;border:0;background:var(--card);border-radius:14px;padding:8px 4px 7px;box-shadow:inset 0 0 0 1.5px var(--line);text-align:center;line-height:1.2}
+.ls small{display:block;font-size:13px;color:var(--muted)}
+.ls b{display:block;font-size:20px;font-weight:800}
+.ls i{display:block;height:4px;border-radius:4px;background:var(--line);margin:6px 6px 0;overflow:hidden}
+.ls i s{display:block;height:100%;background:var(--leaf);text-decoration:none}
+.ls.on{background:var(--leaf);color:#fff;box-shadow:none}
+.ls.on small{color:#e3f5e7}.ls.on i{background:rgba(255,255,255,.3)}.ls.on i s{background:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:6px 0 12px}
+.bar h2{margin:0;font-size:20px}
+.seg{display:flex;background:var(--leafsoft);border-radius:12px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:6px 11px;font-size:14px;min-height:38px}
+.seg button.on{background:var(--card);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.btn{border:0;border-radius:14px;min-height:52px;padding:10px 18px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn svg{width:22px;height:22px}
+.go{background:var(--leaf);color:#fff}.soft{background:var(--leafsoft);color:var(--ink)}.pink{background:var(--petal);color:#fff}
 .btn:active{transform:scale(.98)}
-.swipehint{text-align:center;font-size:.78rem;color:var(--muted);margin:10px 0 0}
-
-.empty{background:var(--paper);border-radius:6px;box-shadow:var(--shadow);padding:28px 22px;text-align:center;margin-top:14px}
-.empty p{color:var(--muted);margin:6px 0 18px}
-
-/* quiz */
-.qcard{background:var(--paper);border-radius:6px;box-shadow:var(--shadow);padding:22px 20px;text-align:center;margin-bottom:16px;position:relative}
-.qprog{height:4px;background:var(--chip);border-radius:4px;overflow:hidden;margin-bottom:14px}
-.qprog span{display:block;height:100%;background:var(--accent);transition:width .3s}
-.qmeta{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-bottom:6px}
-.opts{display:grid;gap:10px}
-.opt{border:0;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:12px;min-height:54px;padding:10px 16px;text-align:right;font-size:1.02rem;display:flex;align-items:center;gap:12px}
-.opt .n{width:26px;height:26px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-size:.8rem;flex:none}
-.opt.right{box-shadow:inset 0 0 0 2px var(--good);background:color-mix(in srgb,var(--good) 14%,var(--paper))}
-.opt.wrong{box-shadow:inset 0 0 0 2px var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
-.opt[disabled]{cursor:default}
-.score{font-size:3rem;font-weight:800;line-height:1.2;margin:6px 0}
-
-/* list */
-.search{width:100%;border:0;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:12px;padding:12px 14px;font-size:1rem}
-.listinfo{font-size:.82rem;color:var(--muted);margin:4px 0 8px}
-.rows{list-style:none;margin:0;padding:0;background:var(--paper);border-radius:6px;box-shadow:var(--shadow);overflow:hidden}
-.row{display:flex;align-items:center;gap:6px;padding:6px 10px 6px 6px;border-bottom:1px solid var(--rule);min-height:58px}
-.row:last-child{border-bottom:0}
-.row .txt{flex:1;min-width:0}
-.row .e{font-size:1.1rem;font-weight:700;display:block;text-align:right}
-.row .f{font-size:.9rem;color:var(--muted);display:block}
-.badge{font-size:.72rem;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--muted);white-space:nowrap}
-.badge.m{background:color-mix(in srgb,var(--good) 22%,transparent);color:var(--good)}
-.more{display:block;width:100%;margin-top:12px}
-
-/* stats & settings */
-.panel{background:var(--paper);border-radius:6px;box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
-.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
-.statgrid b{display:block;font-size:1.5rem;font-weight:800;line-height:1.3}
-.statgrid span{font-size:.78rem;color:var(--muted)}
-.boxes{display:flex;align-items:flex-end;gap:6px;height:110px;margin-top:18px;direction:rtl}
-.boxes div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.7rem;color:var(--muted)}
-.boxes i{display:block;width:100%;background:var(--accent);border-radius:4px 4px 0 0;min-height:3px;opacity:.85}
-.boxes div:last-child i{background:var(--good)}
-.boxes div:first-child i{background:var(--line)}
-.setrow{display:flex;flex-direction:column;gap:6px;padding:12px 0;border-bottom:1px solid var(--rule)}
-.setrow:last-child{border-bottom:0}
-.setrow label{font-weight:500}
-.seg{display:flex;background:var(--chip);border-radius:10px;padding:3px;gap:2px}
-.seg button{flex:1;border:0;background:transparent;border-radius:8px;padding:7px 4px;font-size:.88rem}
-.seg button.on{background:var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.15);font-weight:700}
-textarea{width:100%;min-height:110px;border:0;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:10px;padding:10px;font-size:.95rem;resize:vertical}
-.note{font-size:.82rem;color:var(--muted);margin:6px 0 10px}
-.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-.btnrow .btn{min-height:46px;font-size:.92rem}
-.filelabel{display:flex;align-items:center;justify-content:center}
-.filelabel input{position:absolute;opacity:0;width:1px;height:1px}
-
-nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--nav);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav.tabs .wrap{max-width:600px;margin:0 auto;display:flex}
-nav.tabs button{flex:1;border:0;background:transparent;padding:8px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.75rem;color:var(--muted)}
-nav.tabs button svg{width:24px;height:24px}
-nav.tabs button.on{color:var(--ink);font-weight:700}
-nav.tabs button.on svg{color:var(--margin)}
-
-.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90vw;text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.w{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow);cursor:pointer;transition:background .2s}
+.w.playing{background:var(--leafsoft)}
+.w .t{flex:1}
+.w .e{font-size:26px;font-weight:600;line-height:1.2;display:block;text-align:right}
+.w .f{font-size:17px;color:var(--muted);display:block;margin-top:2px}
+.w .n{font-size:13px;color:var(--muted);width:22px;text-align:center}
+.spk{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--leafsoft);color:var(--leaf);display:grid;place-items:center}
+.spk svg{width:24px;height:24px}
+.flower{width:18px;height:18px;flex:none}
+.stage{background:var(--card);border-radius:26px;box-shadow:var(--shadow);min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 20px;position:relative;cursor:pointer;user-select:none}
+.prog{height:8px;background:var(--leafsoft);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.prog s{display:block;height:100%;background:var(--leaf);transition:width .3s;text-decoration:none}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:8px}
+.big{font-size:clamp(40px,12vw,60px);font-weight:600;line-height:1.1;margin:8px 0 14px;overflow-wrap:anywhere}
+.ans{font-size:28px;font-weight:800;color:var(--petal);min-height:46px;margin-top:14px}
+.tap{font-size:14px;color:var(--muted);margin-top:6px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.acts .btn{width:100%}
+.done{text-align:center}
+.done .big{font-family:Vazirmatn,sans-serif;font-weight:800;color:var(--leaf)}
+.miss{margin-top:16px;text-align:right}
+.empty{color:var(--muted);text-align:center;padding:20px}
 [hidden]{display:none!important}
-
-@media (prefers-reduced-motion: reduce){
-  .inner,.card,.toast,.qprog span{transition:none!important}
-  .card.enter{animation:none}
-}
-@media (min-width:700px){ .stage{height:440px} }
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<div class="wrap">
+ <div class="garden"><canvas id="g"></canvas>
+  <div class="gtxt"><div><h1>باغ لغت</h1><p>هر لغتی که بلدی، یک گل می‌کارد</p></div>
+  <div class="count"><b id="cnt">۰</b><span>گل از ۱۰۰۰</span></div></div>
+ </div>
+ <nav class="tabs">
+  <a href="#learn" id="tLearn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/></svg>یادگیری</a>
+  <a href="#practice" id="tPrac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>تمرین</a>
+ </nav>
+ <div class="lessons" id="lessons" aria-label="درس‌ها"></div>
 
-<header class="top">
-  <div class="brand">
-    <div class="logo" aria-hidden="true">A</div>
-    <div><h1>لغت‌یار</h1><p>فلش‌کارت لغات ضروری انگلیسی</p></div>
+ <section id="learn">
+  <div class="bar"><h2 id="lTitle"></h2>
+   <div class="seg" id="speed" aria-label="سرعت تلفظ"><button data-r="0.5">خیلی آهسته</button><button data-r="0.7">آهسته</button><button data-r="0.9">عادی</button></div>
   </div>
-  <div class="today" id="todayBadge"></div>
-</header>
+  <button class="btn soft" id="playAll" style="width:100%;margin-bottom:12px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg><span>پخش همهٔ لغت‌های این درس</span></button>
+  <ul class="list" id="list"></ul>
+  <button class="btn go" id="toPrac" style="width:100%;margin-top:16px">این درس را تمرین کن</button>
+ </section>
 
-<main>
-  <!-- Study -->
-  <section class="view active" id="v-study" aria-label="مرور">
-    <div class="chips" id="studyModes">
-      <button class="chip on" data-mode="daily">مرور روزانه</button>
-      <button class="chip" data-mode="star">نشان‌شده‌ها</button>
-    </div>
-    <div class="counts" id="counts"></div>
-
-    <div class="stage" id="stage">
-      <div class="card" id="card" tabindex="0" aria-label="کارت؛ برای برگرداندن بزنید">
-        <div class="stamp yes" id="stampYes">بلد بودم</div>
-        <div class="stamp no" id="stampNo">بلد نبودم</div>
-        <div class="inner" id="inner">
-          <div class="face front">
-            <div class="corner"><span class="boxlabel" id="boxLabel"></span><span class="dots" id="dots"></span></div>
-            <p class="word" id="fWord"></p>
-            <button class="iconbtn speakbig" id="fSpeak" aria-label="پخش تلفظ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
-            <p class="hint">برای دیدن معنی روی کارت بزنید</p>
-          </div>
-          <div class="face back">
-            <div class="corner">
-              <button class="iconbtn star" id="bStar" aria-label="نشان کردن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></button>
-              <button class="iconbtn" id="bSpeak" aria-label="پخش تلفظ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
-            </div>
-            <div class="small" id="bSmall"></div>
-            <p class="word" id="bWord"></p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="actions" id="actShow"><button class="btn main" id="btnShow">نمایش معنی</button></div>
-    <div class="actions" id="actAnswer" hidden>
-      <button class="btn good" id="btnYes">بلد بودم</button>
-      <button class="btn bad" id="btnNo">بلد نبودم</button>
-    </div>
-    <p class="swipehint" id="swipeHint">بعد از دیدن معنی، کارت را به راست (بلد بودم) یا چپ (بلد نبودم) بکشید.</p>
-
-    <div class="empty" id="empty" hidden></div>
-  </section>
-
-  <!-- Quiz -->
-  <section class="view" id="v-quiz" aria-label="آزمون"></section>
-
-  <!-- List -->
-  <section class="view" id="v-list" aria-label="لغت‌ها">
-    <input class="search" id="search" type="search" placeholder="جستجوی لغت یا معنی…" autocomplete="off">
-    <div class="chips" id="listFilters">
-      <button class="chip on" data-f="all">همه</button>
-      <button class="chip" data-f="new">جدید</button>
-      <button class="chip" data-f="learning">در حال یادگیری</button>
-      <button class="chip" data-f="mastered">مسلط</button>
-      <button class="chip" data-f="star">نشان‌شده</button>
-    </div>
-    <div class="listinfo" id="listInfo"></div>
-    <ul class="rows" id="rows"></ul>
-    <button class="btn soft more" id="more" hidden>نمایش بیشتر</button>
-  </section>
-
-  <!-- Progress & settings -->
-  <section class="view" id="v-stats" aria-label="پیشرفت">
-    <div class="panel">
-      <h3>پیشرفت شما</h3>
-      <div class="statgrid" id="statGrid"></div>
-      <div class="boxes" id="boxes"></div>
-      <p class="note">لغت‌ها در جعبه‌های لایتنر جابه‌جا می‌شوند: هر بار که بلد باشید یک جعبه جلو می‌روند و دیرتر تکرار می‌شوند (۱، ۳، ۷، ۱۴ و ۳۰ روز). اگر بلد نباشید به جعبهٔ اول برمی‌گردند.</p>
-    </div>
-
-    <div class="panel">
-      <h3>تنظیمات</h3>
-      <div class="setrow"><label>روی کارت چه ببینم؟</label>
-        <div class="seg" data-key="dir"><button data-v="en">انگلیسی ← فارسی</button><button data-v="fa">فارسی ← انگلیسی</button></div></div>
-      <div class="setrow"><label>لغت جدید در روز</label>
-        <div class="seg" data-key="perDay" data-num="1"><button data-v="5">۵</button><button data-v="10">۱۰</button><button data-v="20">۲۰</button><button data-v="30">۳۰</button><button data-v="50">۵۰</button></div></div>
-      <div class="setrow"><label>ترتیب لغت‌های جدید</label>
-        <div class="seg" data-key="order"><button data-v="list">به ترتیب فهرست</button><button data-v="random">تصادفی</button></div></div>
-      <div class="setrow"><label>تلفظ خودکار</label>
-        <div class="seg" data-key="autoSpeak"><button data-v="on">روشن</button><button data-v="off">خاموش</button></div></div>
-      <div class="setrow"><label>پوسته</label>
-        <div class="seg" data-key="theme"><button data-v="auto">خودکار</button><button data-v="light">روشن</button><button data-v="dark">تیره</button></div></div>
-    </div>
-
-    <div class="panel">
-      <h3>افزودن لغت</h3>
-      <p class="note">هر لغت در یک خط، با کاما یا تب یا دونقطه از معنی جدا شود. مثال: <span class="en">resilient</span>, مقاوم. می‌توانید فایل CSV یا TXT هم انتخاب کنید.</p>
-      <textarea id="importText" dir="auto" placeholder="resilient, مقاوم&#10;benevolent, خیرخواه"></textarea>
-      <div class="btnrow">
-        <button class="btn main" id="importBtn">افزودن لغت‌ها</button>
-        <label class="btn soft filelabel">انتخاب فایل<input type="file" id="importFile" accept=".csv,.txt,.tsv,text/plain,text/csv"></label>
-      </div>
-      <p class="note" id="customInfo"></p>
-    </div>
-
-    <div class="panel">
-      <h3>مدیریت داده</h3>
-      <p class="note">پیشرفت فقط در همین مرورگر ذخیره می‌شود. پاک کردن داده‌های مرورگر آن را از بین می‌برد.</p>
-      <div class="btnrow">
-        <button class="btn bad" id="resetBtn">بازنشانی پیشرفت</button>
-        <button class="btn soft" id="clearCustom">حذف لغت‌های افزوده</button>
-      </div>
-    </div>
-  </section>
-</main>
-
-<nav class="tabs" aria-label="بخش‌ها"><div class="wrap">
-  <button class="on" data-view="study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>مرور</button>
-  <button data-view="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>آزمون</button>
-  <button data-view="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>لغت‌ها</button>
-  <button data-view="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>پیشرفت</button>
-</div></nav>
-
-<div class="toast" id="toast" role="status"></div>
-
+ <section id="practice" hidden>
+  <div class="bar"><h2 id="pTitle"></h2>
+   <div class="seg" id="src"><button data-s="lesson">این درس</button><button data-s="mix">همه، قاطی</button><button data-s="miss">بلد نبودم‌ها</button></div>
+  </div>
+  <div id="pBox"></div>
+ </section>
+</div>
 <script>
-const RAW = `ability:توانایی
-able:قادر
-absent:غایب
-accept:پذیرفتن
-accident:تصادف؛ حادثه
-achieve:به دست آوردن
-act:عمل کردن
-active:فعال
-add:اضافه کردن
-address:نشانی
-admire:تحسین کردن
-admit:اعتراف کردن؛ پذیرفتن
-adult:بزرگسال
-advantage:مزیت
-adventure:ماجراجویی
-advice:توصیه؛ نصیحت
-afford:از عهده برآمدن
-afraid:ترسیده
-age:سن
-agree:موافقت کردن
-aim:هدف
-allow:اجازه دادن
-alone:تنها
-already:قبلاً
-although:اگرچه
-amazing:شگفت‌انگیز
-amount:مقدار
-ancient:باستانی
-anger:خشم
-angry:عصبانی
-animal:حیوان
-announce:اعلام کردن
-annoy:آزار دادن
-answer:پاسخ
-anxious:نگران
-appear:ظاهر شدن
-apply:درخواست دادن؛ به کار بردن
-appreciate:قدردانی کردن
-approach:نزدیک شدن؛ رویکرد
-area:منطقه
-argue:بحث کردن
-arm:بازو
-arrange:ترتیب دادن
-arrest:دستگیر کردن
-arrive:رسیدن
-article:مقاله
-ashamed:شرمنده
-asleep:خواب
-attack:حمله
-attempt:تلاش
-attend:حضور یافتن
-attention:توجه
-attitude:نگرش
-attract:جذب کردن
-audience:مخاطبان؛ تماشاگران
-author:نویسنده
-available:در دسترس
-average:میانگین؛ معمولی
-avoid:اجتناب کردن
-awake:بیدار
-award:جایزه
-aware:آگاه
-awful:افتضاح
-balance:تعادل
-ban:ممنوع کردن
-base:پایه
-basic:اساسی
-battle:نبرد
-bear:خرس؛ تحمل کردن
-beat:زدن؛ شکست دادن
-beautiful:زیبا
-become:شدن
-begin:شروع کردن
-behave:رفتار کردن
-behind:پشتِ
-believe:باور کردن
-belong:تعلق داشتن
-below:زیر
-benefit:سود؛ فایده
-beside:کنارِ
-between:بین
-beyond:فراتر از
-bill:صورت‌حساب
-birth:تولد
-bite:گاز گرفتن
-bitter:تلخ
-blame:سرزنش کردن
-blank:خالی
-blind:نابینا
-block:مسدود کردن
-blood:خون
-blow:وزیدن؛ فوت کردن
-board:تخته
-body:بدن
-boil:جوشیدن
-bold:جسور
-bone:استخوان
-border:مرز
-boring:خسته‌کننده
-borrow:قرض گرفتن
-boss:رئیس
-bother:مزاحم شدن
-bottle:بطری
-bottom:پایین؛ ته
-brain:مغز
-branch:شاخه؛ شعبه
-brave:شجاع
-break:شکستن
-breath:نفس
-breathe:نفس کشیدن
-bridge:پل
-brief:مختصر
-bright:روشن؛ باهوش
-bring:آوردن
-broad:پهن؛ گسترده
-build:ساختن
-burn:سوختن؛ سوزاندن
-bury:دفن کردن
-business:کسب‌وکار
-busy:مشغول
-calm:آرام
-camp:اردو
-cancel:لغو کردن
-capable:توانا
-capital:پایتخت؛ سرمایه
-care:مراقبت؛ اهمیت دادن
-career:حرفه
-careful:مراقب؛ محتاط
-carry:حمل کردن
-case:مورد؛ پرونده
-catch:گرفتن
-cause:علت؛ باعث شدن
-celebrate:جشن گرفتن
-center:مرکز
-century:قرن
-certain:مطمئن؛ معین
-chance:شانس؛ فرصت
-change:تغییر
-character:شخصیت
-charge:هزینه؛ شارژ کردن
-cheap:ارزان
-check:بررسی کردن
-cheer:تشویق کردن
-chemical:شیمیایی
-chief:رئیس؛ اصلی
-choice:انتخاب
-choose:انتخاب کردن
-citizen:شهروند
-claim:ادعا
-clear:واضح
-clever:باهوش
-climate:اقلیم
-climb:بالا رفتن
-close:بستن؛ نزدیک
-coast:ساحل
-collect:جمع کردن
-comfortable:راحت
-command:فرمان
-comment:نظر
-common:رایج؛ مشترک
-company:شرکت؛ همراهی
-compare:مقایسه کردن
-compete:رقابت کردن
-complain:شکایت کردن
-complete:کامل کردن
-complex:پیچیده
-concern:نگرانی
-condition:وضعیت؛ شرط
-confident:با اعتمادبه‌نفس
-confuse:گیج کردن
-connect:وصل کردن
-consider:در نظر گرفتن
-contain:شامل شدن
-continue:ادامه دادن
-control:کنترل
-convince:متقاعد کردن
-correct:درست
-cost:هزینه
-count:شمردن
-courage:شجاعت
-course:دوره؛ مسیر
-cover:پوشاندن
-crash:تصادف
-create:خلق کردن
-crime:جرم
-crowd:جمعیت
-cruel:بی‌رحم
-culture:فرهنگ
-cure:درمان
-curious:کنجکاو
-current:کنونی
-custom:رسم
-customer:مشتری
-damage:آسیب
-danger:خطر
-deal:معامله
-debt:بدهی
-decide:تصمیم گرفتن
-decrease:کاهش
-deep:عمیق
-defend:دفاع کردن
-degree:درجه؛ مدرک
-delay:تأخیر
-deliver:تحویل دادن
-demand:تقاضا
-deny:انکار کردن
-depend:بستگی داشتن
-describe:توصیف کردن
-desert:بیابان
-deserve:سزاوار بودن
-design:طراحی
-desire:میل؛ آرزو
-destroy:نابود کردن
-detail:جزئیات
-develop:توسعه دادن
-difference:تفاوت
-difficult:دشوار
-dig:کندن
-direction:جهت
-dirty:کثیف
-disagree:مخالفت کردن
-disappear:ناپدید شدن
-discover:کشف کردن
-discuss:گفتگو کردن
-disease:بیماری
-distance:فاصله
-divide:تقسیم کردن
-doubt:تردید
-draw:نقاشی کشیدن
-dream:رؤیا
-drop:انداختن؛ قطره
-dry:خشک
-due:موعد؛ به دلیلِ
-dust:گرد و غبار
-duty:وظیفه
-eager:مشتاق
-earn:کسب کردن
-earth:زمین
-economy:اقتصاد
-edge:لبه
-educate:آموزش دادن
-effect:اثر
-effort:تلاش
-either:هر یک؛ یا
-elect:انتخاب کردن (با رأی)
-emotion:احساس
-employ:استخدام کردن
-empty:خالی
-encourage:تشویق کردن
-enemy:دشمن
-energy:انرژی
-enjoy:لذت بردن
-enough:کافی
-enter:وارد شدن
-entire:تمام
-environment:محیط زیست
-equal:برابر
-escape:فرار کردن
-especially:مخصوصاً
-event:رویداد
-evidence:شواهد
-exact:دقیق
-examine:بررسی کردن
-example:مثال
-excellent:عالی
-except:به جز
-exchange:مبادله
-excited:هیجان‌زده
-excuse:بهانه
-exercise:ورزش؛ تمرین
-exist:وجود داشتن
-expect:انتظار داشتن
-expensive:گران
-experience:تجربه
-expert:متخصص
-explain:توضیح دادن
-explore:کاوش کردن
-express:بیان کردن
-extra:اضافی
-face:صورت؛ روبه‌رو شدن
-fact:واقعیت
-fail:شکست خوردن
-fair:منصفانه
-faith:ایمان
-fall:افتادن
-false:نادرست
-familiar:آشنا
-famous:مشهور
-farm:مزرعه
-fault:تقصیر
-fear:ترس
-feature:ویژگی
-feed:غذا دادن
-field:میدان؛ رشته
-fight:جنگیدن
-fill:پر کردن
-final:نهایی
-fine:خوب؛ جریمه
-finish:تمام کردن
-firm:محکم؛ شرکت
-fit:مناسب بودن؛ متناسب
-fix:تعمیر کردن
-flat:صاف؛ آپارتمان
-flight:پرواز
-float:شناور شدن
-flow:جریان
-focus:تمرکز
-follow:دنبال کردن
-force:نیرو؛ مجبور کردن
-foreign:خارجی
-forest:جنگل
-forget:فراموش کردن
-forgive:بخشیدن
-form:شکل؛ فرم
-fortune:ثروت؛ بخت
-free:آزاد؛ رایگان
-freeze:یخ زدن
-fresh:تازه
-frighten:ترساندن
-front:جلو
-full:پر
-funny:خنده‌دار
-future:آینده
-gain:به دست آوردن
-garden:باغ
-gather:جمع شدن
-general:عمومی
-generous:سخاوتمند
-gentle:ملایم
-gift:هدیه
-glad:خوشحال
-global:جهانی
-goal:هدف
-govern:حکومت کردن
-grab:چنگ زدن
-grade:نمره؛ پایه
-grand:باشکوه
-grant:اعطا کردن
-grateful:سپاسگزار
-greet:سلام کردن
-ground:زمین
-grow:رشد کردن
-guard:نگهبان
-guess:حدس زدن
-guest:مهمان
-guide:راهنما
-guilty:مقصر
-habit:عادت
-half:نصف
-handle:دسته؛ رسیدگی کردن
-hang:آویزان کردن
-happen:اتفاق افتادن
-harm:آسیب
-hate:متنفر بودن
-health:سلامت
-heart:قلب
-heat:گرما
-heavy:سنگین
-height:ارتفاع؛ قد
-hide:پنهان کردن
-hire:استخدام کردن
-history:تاریخ
-hit:ضربه زدن
-hold:نگه داشتن
-hole:سوراخ
-honest:صادق
-hope:امید
-horrible:وحشتناک
-host:میزبان
-huge:عظیم
-human:انسان
-humor:شوخ‌طبعی
-hungry:گرسنه
-hunt:شکار کردن
-hurry:عجله کردن
-hurt:صدمه زدن
-idea:ایده
-identify:شناسایی کردن
-ignore:نادیده گرفتن
-ill:بیمار
-image:تصویر
-imagine:تصور کردن
-immediate:فوری
-important:مهم
-improve:بهبود دادن
-include:شامل کردن
-increase:افزایش
-independent:مستقل
-industry:صنعت
-influence:تأثیر
-inform:مطلع کردن
-injure:زخمی کردن
-innocent:بی‌گناه
-insect:حشره
-inside:داخل
-insist:اصرار کردن
-instead:به جای
-intelligent:باهوش
-intend:قصد داشتن
-interest:علاقه؛ سود
-introduce:معرفی کردن
-invent:اختراع کردن
-invite:دعوت کردن
-island:جزیره
-issue:موضوع؛ مسئله
-item:مورد؛ قلم
-join:پیوستن
-joke:شوخی
-journey:سفر
-joy:شادی
-judge:قاضی؛ قضاوت کردن
-jump:پریدن
-justice:عدالت
-keep:نگه داشتن
-kind:مهربان؛ نوع
-kitchen:آشپزخانه
-knee:زانو
-knife:چاقو
-knock:در زدن
-knowledge:دانش
-labor:کار؛ نیروی کار
-lack:کمبود
-land:زمین؛ فرود آمدن
-language:زبان
-last:آخرین؛ دوام آوردن
-laugh:خندیدن
-law:قانون
-lay:گذاشتن
-lazy:تنبل
-lead:رهبری کردن
-learn:یاد گرفتن
-least:کمترین
-leave:ترک کردن
-legal:قانونی
-lend:قرض دادن
-lesson:درس
-level:سطح
-lie:دروغ؛ دراز کشیدن
-lift:بلند کردن
-light:نور؛ سبک
-likely:محتمل
-limit:محدودیت
-list:فهرست
-listen:گوش دادن
-local:محلی
-lock:قفل
-lonely:تنها؛ بی‌کس
-lose:از دست دادن
-loud:بلند (صدا)
-luck:شانس
-machine:دستگاه
-main:اصلی
-maintain:حفظ کردن
-major:عمده
-manage:مدیریت کردن
-manner:شیوه؛ آداب
-mark:نشان؛ نمره
-market:بازار
-marry:ازدواج کردن
-match:مسابقه؛ جور بودن
-material:ماده؛ مصالح
-matter:موضوع؛ اهمیت داشتن
-meal:وعدهٔ غذایی
-mean:معنی دادن
-measure:اندازه گرفتن
-medicine:دارو؛ پزشکی
-member:عضو
-memory:حافظه؛ خاطره
-mention:اشاره کردن
-mess:به‌هم‌ریختگی
-message:پیام
-method:روش
-middle:وسط
-mind:ذهن
-miss:از دست دادن؛ دلتنگ شدن
-mistake:اشتباه
-mix:مخلوط کردن
-modern:مدرن
-moment:لحظه
-mood:حال؛ روحیه
-moral:اخلاقی
-motion:حرکت
-mountain:کوه
-murder:قتل
-muscle:عضله
-mystery:راز؛ معما
-narrow:باریک
-nation:ملت
-nature:طبیعت
-necessary:ضروری
-neck:گردن
-negative:منفی
-neighbor:همسایه
-nervous:مضطرب
-never:هرگز
-noise:سروصدا
-normal:عادی
-note:یادداشت
-notice:متوجه شدن
-nurse:پرستار
-obey:اطاعت کردن
-object:شیء
-observe:مشاهده کردن
-obtain:به دست آوردن
-obvious:آشکار
-occur:رخ دادن
-ocean:اقیانوس
-offer:پیشنهاد
-often:اغلب
-operate:کار کردن؛ جراحی کردن
-opinion:عقیده
-opportunity:فرصت
-opposite:مخالف؛ روبه‌رو
-order:سفارش؛ دستور؛ ترتیب
-ordinary:معمولی
-organize:سازماندهی کردن
-original:اصلی؛ اولیه
-own:مال خود؛ داشتن
-pain:درد
-pair:جفت
-pale:رنگ‌پریده
-pass:گذشتن؛ قبول شدن
-past:گذشته
-path:مسیر
-patient:صبور؛ بیمار
-pay:پرداختن
-peace:صلح
-perfect:بی‌نقص
-perform:اجرا کردن
-period:دوره
-permit:اجازه دادن
-persuade:متقاعد کردن
-pick:چیدن؛ انتخاب کردن
-piece:تکه
-plain:ساده؛ دشت
-plant:گیاه؛ کاشتن
-pleasant:دلپذیر
-pleased:خشنود
-plenty:فراوان
-poem:شعر
-point:نکته؛ اشاره کردن
-poison:سم
-polite:مؤدب
-poor:فقیر
-popular:محبوب
-population:جمعیت
-positive:مثبت
-possible:ممکن
-pour:ریختن
-power:قدرت
-practice:تمرین
-praise:ستایش
-pray:دعا کردن
-prefer:ترجیح دادن
-prepare:آماده کردن
-present:حاضر؛ هدیه
-pretend:وانمود کردن
-pretty:زیبا؛ نسبتاً
-prevent:جلوگیری کردن
-price:قیمت
-pride:غرور
-prison:زندان
-private:خصوصی
-prize:جایزه
-problem:مشکل
-produce:تولید کردن
-profit:سود
-progress:پیشرفت
-promise:قول دادن
-proof:مدرک؛ اثبات
-proper:مناسب
-protect:محافظت کردن
-proud:مفتخر
-prove:ثابت کردن
-provide:فراهم کردن
-public:عمومی
-pull:کشیدن
-punish:تنبیه کردن
-pure:خالص
-purpose:هدف
-push:هل دادن
-quality:کیفیت
-quarter:یک‌چهارم
-quick:سریع
-quiet:ساکت
-quit:ترک کردن
-race:مسابقه؛ نژاد
-raise:بالا بردن؛ پرورش دادن
-rare:کمیاب
-rate:نرخ
-reach:رسیدن
-react:واکنش نشان دادن
-ready:آماده
-real:واقعی
-realize:متوجه شدن
-reason:دلیل
-receive:دریافت کردن
-recent:اخیر
-recognize:تشخیص دادن
-record:ضبط کردن؛ رکورد
-reduce:کاهش دادن
-refuse:امتناع کردن
-regret:پشیمان شدن
-reject:رد کردن
-relax:استراحت کردن
-release:آزاد کردن
-rely:تکیه کردن
-remain:باقی ماندن
-remember:به یاد آوردن
-remind:یادآوری کردن
-remove:برداشتن
-rent:اجاره
-repair:تعمیر کردن
-repeat:تکرار کردن
-replace:جایگزین کردن
-reply:پاسخ دادن
-report:گزارش
-request:درخواست
-require:نیاز داشتن
-rescue:نجات دادن
-research:پژوهش
-respect:احترام
-responsible:مسئول
-rest:استراحت؛ بقیه
-result:نتیجه
-return:بازگشتن
-reveal:فاش کردن
-reward:پاداش
-rich:ثروتمند
-ride:سوار شدن
-right:درست؛ راست؛ حق
-rise:بالا آمدن
-risk:خطر
-river:رودخانه
-role:نقش
-roll:غلتیدن
-roof:سقف؛ بام
-rough:زبر؛ خشن
-round:گرد
-route:مسیر
-rude:بی‌ادب
-rule:قانون؛ قاعده
-rush:عجله کردن
-sad:غمگین
-safe:امن
-sail:قایقرانی کردن
-same:یکسان
-satisfy:راضی کردن
-save:نجات دادن؛ پس‌انداز کردن
-scare:ترساندن
-scene:صحنه
-science:علم
-score:امتیاز
-scream:جیغ زدن
-search:جستجو
-season:فصل
-secret:راز
-secure:ایمن
-seek:جستجو کردن
-seem:به نظر رسیدن
-select:انتخاب کردن
-sell:فروختن
-send:فرستادن
-sense:حس
-separate:جدا
-serious:جدی
-serve:خدمت کردن؛ سرو کردن
-settle:مستقر شدن؛ حل کردن
-shade:سایه
-shake:تکان دادن
-shame:شرم
-shape:شکل
-share:سهم؛ به اشتراک گذاشتن
-sharp:تیز
-shelter:پناهگاه
-shine:درخشیدن
-shock:شوک
-shoot:شلیک کردن
-shore:ساحل
-shout:فریاد زدن
-show:نشان دادن
-shy:خجالتی
-sick:بیمار
-sign:علامت؛ امضا کردن
-silent:ساکت
-silly:احمقانه
-similar:مشابه
-simple:ساده
-single:تنها؛ مجرد
-sink:غرق شدن
-situation:موقعیت
-skill:مهارت
-skin:پوست
-smart:باهوش
-smell:بو
-smile:لبخند
-smooth:صاف؛ نرم
-social:اجتماعی
-society:جامعه
-soil:خاک
-soldier:سرباز
-solve:حل کردن
-sound:صدا
-source:منبع
-space:فضا
-special:ویژه
-speed:سرعت
-spend:خرج کردن؛ گذراندن
-spirit:روح
-spread:پخش کردن
-square:مربع؛ میدان
-staff:کارکنان
-stage:مرحله؛ صحنه
-stand:ایستادن
-standard:استاندارد
-state:ایالت؛ حالت؛ بیان کردن
-stay:ماندن
-steal:دزدیدن
-step:قدم
-stick:چوب؛ چسباندن
-still:هنوز؛ بی‌حرکت
-stone:سنگ
-store:فروشگاه؛ ذخیره کردن
-storm:طوفان
-straight:مستقیم
-strange:عجیب
-strength:قدرت
-stress:استرس
-strict:سخت‌گیر
-strong:قوی
-struggle:تقلا کردن
-study:مطالعه کردن
-stupid:احمق
-subject:موضوع
-succeed:موفق شدن
-sudden:ناگهانی
-suffer:رنج بردن
-suggest:پیشنهاد دادن
-suit:کت‌وشلوار؛ مناسب بودن
-supply:عرضه؛ تأمین
-support:حمایت
-suppose:فرض کردن
-sure:مطمئن
-surface:سطح
-surprise:شگفتی
-surround:احاطه کردن
-survive:زنده ماندن
-suspect:مظنون؛ مشکوک بودن
-sweet:شیرین
-system:سیستم
-talent:استعداد
-target:هدف
-task:وظیفه
-taste:مزه
-teach:آموزش دادن
-tear:اشک؛ پاره کردن
-temperature:دما
-tend:گرایش داشتن
-terrible:وحشتناک
-theory:نظریه
-thick:ضخیم
-thin:نازک؛ لاغر
-thought:فکر
-threat:تهدید
-throw:پرتاب کردن
-tie:بستن؛ کراوات
-tiny:ریز
-tired:خسته
-title:عنوان
-tool:ابزار
-total:کل
-touch:لمس کردن
-tough:سخت؛ محکم
-trade:تجارت
-tradition:سنت
-traffic:ترافیک
-train:قطار؛ آموزش دادن
-travel:سفر کردن
-treat:رفتار کردن؛ درمان کردن
-trick:ترفند
-trip:سفر
-trouble:دردسر
-trust:اعتماد
-truth:حقیقت
-turn:چرخیدن؛ نوبت
-type:نوع؛ تایپ کردن
-ugly:زشت
-understand:فهمیدن
-unique:منحصربه‌فرد
-unit:واحد
-universe:جهان هستی
-unless:مگر اینکه
-until:تا
-upset:ناراحت
-urgent:فوری
-useful:مفید
-usual:معمول
-valley:دره
-value:ارزش
-various:گوناگون
-victim:قربانی
-view:منظره؛ دیدگاه
-village:روستا
-violent:خشن
-visit:بازدید کردن
-voice:صدا
-vote:رأی دادن
-wage:دستمزد
-wander:پرسه زدن
-war:جنگ
-warn:هشدار دادن
-waste:هدر دادن
-wave:موج؛ دست تکان دادن
-weak:ضعیف
-wealth:ثروت
-weapon:سلاح
-wear:پوشیدن
-weather:آب‌وهوا
-weigh:وزن کردن
-welcome:خوش‌آمد گفتن
-wet:خیس
-wheel:چرخ
-whisper:زمزمه کردن
-whole:کل
-wide:عریض
-wild:وحشی
-wise:دانا
-wish:آرزو
-without:بدون
-witness:شاهد
-wonder:تعجب کردن؛ کنجکاو بودن
-wood:چوب
-worry:نگران بودن
-worth:ارزش
-wound:زخم
-wrap:پیچیدن
-wrong:اشتباه
-yard:حیاط
-yell:داد زدن
-youth:جوانی
-zone:منطقه`;
+const W=[[1,"all","همه"],[1,"and","و"],[1,"boy","پسر"],[1,"car","ماشین"],[1,"cat","گربه"],[1,"day","روز"],[1,"end","پایان"],[1,"family","خانواده"],[1,"home","خانه"],[1,"it","آن"],[1,"man","مرد"],[1,"name","نام"],[1,"one","یک"],[1,"people","مردم"],[1,"read","خواندن"],[1,"school","مدرسه"],[1,"speak","صحبت کردن"],[1,"the","حرف تعریف (این، آن)"],[1,"this","این"],[1,"you","شما"],[2,"ask","پرسیدن"],[2,"book","کتاب"],[2,"can","توانستن"],[2,"dog","سگ"],[2,"eye","چشم"],[2,"first","اولین"],[2,"go","رفتن"],[2,"he","او"],[2,"child","کودک"],[2,"in","در، داخل"],[2,"learn","فرا گرفتن"],[2,"morning","صبح"],[2,"open","باز کردن"],[2,"play","بازی کردن"],[2,"question","سوال"],[2,"room","اتاق"],[2,"say","گفتن"],[2,"start","شروع کردن"],[2,"today","امروز"],[2,"word","کلمه"],[3,"about","دربارهٔ"],[3,"at","در"],[3,"brother","برادر"],[3,"drink","نوشیدن"],[3,"easy","آسان"],[3,"father","پدر"],[3,"girl","دختر"],[3,"help","کمک"],[3,"chair","صندلی"],[3,"know","دانستن"],[3,"my","مالِ من"],[3,"new","جدید"],[3,"paper","کاغذ"],[3,"please","لطفا"],[3,"rich","ثروتمند"],[3,"she","او"],[3,"show","نشان دادن"],[3,"son","پسر (فرزند)"],[3,"they","آنها"],[3,"what","چه، چی"],[4,"always","همیشه"],[4,"be","بودن"],[4,"body","بدن"],[4,"careful","محتاط"],[4,"cry","گریه کردن"],[4,"door","در"],[4,"everything","همه چیز"],[4,"face","صورت"],[4,"her","او، مالِ او (مؤنث)"],[4,"if","اگر"],[4,"many","زیاد"],[4,"no","نه"],[4,"pen","خودکار، قلم"],[4,"place","محل"],[4,"road","جاده"],[4,"stop","متوقف کردن"],[4,"student","دانشجو"],[4,"two","دو"],[4,"want","خواستن"],[4,"where","کجا"],[5,"answer","پاسخ"],[5,"between","بین"],[5,"clear","روشن"],[5,"country","کشور"],[5,"dance","رقصیدن"],[5,"do","انجام دادن"],[5,"each","هر یک"],[5,"friend","دوست"],[5,"his","مالِ او (مذکر)"],[5,"job","کار"],[5,"life","زندگی"],[5,"more","بیشتر"],[5,"park","پارک؛ پارک کردن"],[5,"person","شخص"],[5,"ready","آماده"],[5,"second","دوم؛ ثانیه"],[5,"soon","به زودی"],[5,"that","آن، که"],[5,"we","ما"],[5,"why","چرا"],[6,"able","قادر"],[6,"before","قبل از"],[6,"but","ولی"],[6,"clean","تمیز"],[6,"close","بستن؛ نزدیک"],[6,"dream","رؤیا"],[6,"eight","هشت"],[6,"for","برای"],[6,"hand","دست"],[6,"inside","داخل"],[6,"now","اکنون"],[6,"or","یا"],[6,"picture","عکس"],[6,"river","رودخانه"],[6,"ship","کشتی"],[6,"shop","مغازه"],[6,"sit","نشستن"],[6,"table","میز"],[6,"very","بسیار"],[6,"write","نوشتن"],[7,"air","هوا"],[7,"black","سیاه"],[7,"cinema","سینما"],[7,"daughter","دختر (فرزند)"],[7,"eat","خوردن"],[7,"from","از"],[7,"good","خوب"],[7,"head","سر"],[7,"cheese","پنیر"],[7,"important","مهم"],[7,"land","زمین"],[7,"money","پول"],[7,"pay","پرداختن"],[7,"problem","مشکل"],[7,"run","دویدن"],[7,"same","یکسان"],[7,"see","دیدن"],[7,"send","فرستادن"],[7,"thing","چیز"],[7,"work","کار کردن"],[8,"any","هر"],[8,"as","مانند"],[8,"better","بهتر"],[8,"cold","سرد"],[8,"come","آمدن"],[8,"doctor","دکتر"],[8,"find","پیدا کردن"],[8,"game","بازی"],[8,"idea","ایده، فکر"],[8,"kind","مهربان؛ نوع"],[8,"live","زندگی کردن"],[8,"make","ساختن"],[8,"peace","صلح"],[8,"popular","محبوب"],[8,"right","درست؛ راست"],[8,"small","کوچک"],[8,"so","بنابراین"],[8,"some","مقداری"],[8,"there","آنجا"],[8,"wait","صبر کردن"],[9,"again","دوباره"],[9,"back","پشت؛ برگشتن"],[9,"could","می‌توانست"],[9,"document","سند"],[9,"egg","تخم مرغ"],[9,"fire","آتش"],[9,"give","دادن"],[9,"chance","فرصت"],[9,"information","اطلاعات"],[9,"light","نور؛ سبک"],[9,"may","ممکن است"],[9,"often","غالبا"],[9,"prefer","ترجیح دادن"],[9,"put","قرار دادن"],[9,"red","قرمز"],[9,"stone","سنگ"],[9,"such","چنین"],[9,"think","فکر کردن"],[9,"understand","فهمیدن"],[9,"visit","دیدن کردن، بازدید"],[10,"around","دور و بر"],[10,"best","بهترین"],[10,"call","زنگ زدن"],[10,"cut","قطع کردن"],[10,"dinner","شام"],[10,"down","پایین"],[10,"explain","توضیح دادن"],[10,"get","گرفتن"],[10,"interesting","جالب"],[10,"long","طولانی"],[10,"move","حرکت کردن"],[10,"out","بیرون"],[10,"page","صفحه"],[10,"reach","رسیدن"],[10,"rest","استراحت؛ بقیه"],[10,"set","قرار دادن؛ مجموعه"],[10,"should","باید"],[10,"stand","ایستادن"],[10,"time","زمان"],[10,"up","بالا"],[11,"age","سن"],[11,"because","زیرا"],[11,"big","بزرگ"],[11,"camera","دوربین"],[11,"city","شهر"],[11,"dress","لباس (زنانه)؛ لباس پوشیدن"],[11,"evening","عصر"],[11,"free","رایگان"],[11,"have","داشتن"],[11,"ill","بیمار"],[11,"like","دوست داشتن؛ مثلِ"],[11,"mother","مادر"],[11,"old","پیر"],[11,"police","پلیس"],[11,"remember","به یاد آوردن"],[11,"street","خیابان"],[11,"study","مطالعه"],[11,"teacher","معلم"],[11,"voice","صدا"],[11,"water","آب"],[12,"also","همچنین"],[12,"box","جعبه"],[12,"class","کلاس"],[12,"difficult","دشوار"],[12,"drive","راندن"],[12,"food","غذا"],[12,"great","عالی"],[12,"happy","خوشحال"],[12,"change","تغییر دادن"],[12,"juice","آب میوه"],[12,"meet","ملاقات کردن"],[12,"need","نیاز داشتن"],[12,"pretty","زیبا؛ نسبتاً"],[12,"quite","کاملا"],[12,"real","واقعی"],[12,"sad","غمگین"],[12,"spring","بهار"],[12,"star","ستاره"],[12,"take","برداشتن، گرفتن"],[12,"yes","بله"],[13,"action","عمل"],[13,"alone","تنها"],[13,"breakfast","صبحانه"],[13,"continue","ادامه دادن"],[13,"dead","مرده"],[13,"enjoy","لذت بردن"],[13,"full","پر"],[13,"garden","باغ"],[13,"house","خانه"],[13,"journey","سفر"],[13,"much","زیاد"],[13,"nothing","هیچ چیزی"],[13,"phone","تلفن"],[13,"price","قیمت"],[13,"result","نتیجه"],[13,"sister","خواهر"],[13,"sun","خورشید"],[13,"tell","گفتن"],[13,"view","چشم انداز"],[13,"with","با"],[14,"against","در برابر"],[14,"bus","اتوبوس"],[14,"company","شرکت"],[14,"desert","کویر"],[14,"expensive","گران"],[14,"flower","گل"],[14,"green","سبز"],[14,"church","کلیسا"],[14,"impossible","غیرممکن"],[14,"leave","ترک کردن"],[14,"month","ماه"],[14,"on","روی"],[14,"plan","برنامه"],[14,"possible","ممکن"],[14,"return","برگشتن"],[14,"save","نجات دادن؛ پس‌انداز کردن"],[14,"sea","دریا"],[14,"something","چیزی"],[14,"together","با یکدیگر"],[14,"woman","زن"],[15,"anything","هر چیزی"],[15,"army","ارتش"],[15,"bad","بد"],[15,"cover","پوشاندن"],[15,"culture","فرهنگ"],[15,"decision","تصمیم"],[15,"example","مثال"],[15,"feel","احساس کردن"],[15,"how","چگونه"],[15,"island","جزیره"],[15,"member","عضو"],[15,"next","بعدی"],[15,"position","موقعیت"],[15,"present","حاضر؛ کنونی"],[15,"record","سابقه؛ رکورد"],[15,"sleep","خوابیدن"],[15,"sweet","شیرین"],[15,"try","تلاش کردن، امتحان کردن"],[15,"under","زیر"],[15,"world","جهان"],[16,"after","بعد از"],[16,"bed","تخت‌خواب"],[16,"buy","خریدن"],[16,"catch","گرفتن"],[16,"corner","گوشه"],[16,"distance","مسافت"],[16,"education","تحصیلات"],[16,"fast","سریع"],[16,"here","اینجا"],[16,"interest","علاقه"],[16,"letter","نامه؛ حرف (الفبا)"],[16,"never","هرگز"],[16,"part","بخش"],[16,"president","رئيس جمهور"],[16,"round","گرد"],[16,"several","چند"],[16,"sound","صدا"],[16,"story","داستان"],[16,"talk","صحبت کردن"],[16,"week","هفته"],[17,"almost","تقریبا"],[17,"bread","نان"],[17,"control","کنترل"],[17,"dear","عزیز"],[17,"every","هر"],[17,"few","تعداد کمی"],[17,"gold","طلا"],[17,"chief","رئیس؛ اصلی"],[17,"invite","دعوت کردن"],[17,"late","دیر"],[17,"most","اکثر"],[17,"only","فقط"],[17,"product","محصول"],[17,"public","عمومی"],[17,"receive","دريافت كردن"],[17,"sorry","متاسف"],[17,"strong","قوی"],[17,"then","سپس"],[17,"too","هم؛ بیش از حد"],[17,"way","راه؛ روش"],[18,"across","آن طرف"],[18,"art","هنر"],[18,"bring","آوردن"],[18,"carry","حمل کردن"],[18,"confirm","تأیید کردن"],[18,"die","مردن"],[18,"east","مشرق"],[18,"group","گروه"],[18,"hope","امید"],[18,"industry","صنعت"],[18,"look","نگاه کردن"],[18,"must","باید"],[18,"own","مال خود"],[18,"personal","شخصی"],[18,"reason","دلیل"],[18,"service","خدمات"],[18,"shall","باید؛ (فعل کمکی آینده)"],[18,"stay","ماندن"],[18,"their","مالِ آنها"],[18,"wife","همسر"],[19,"away","دور"],[19,"beautiful","زیبا"],[19,"care","مراقبت"],[19,"cost","هزینه"],[19,"deep","عمیق"],[19,"enough","کافی"],[19,"fight","جنگیدن"],[19,"garage","گاراژ"],[19,"into","به"],[19,"keep","نگاه داشتن"],[19,"miss","از دست دادن"],[19,"other","دیگر"],[19,"player","بازیکن"],[19,"rather","نسبتاً؛ ترجیحاً"],[19,"remain","ماندن"],[19,"side","سمت"],[19,"south","جنوب"],[19,"true","درست، واقعی"],[19,"use","استفاده کردن"],[19,"who","چه کسی"],[20,"already","قبلاً، پیش از این"],[20,"become","شدن"],[20,"cause","علت؛ باعث شدن"],[20,"certain","مطمئن؛ معین"],[20,"describe","توصیف کردن"],[20,"dry","خشک"],[20,"expect","انتظار داشتن"],[20,"fact","حقیقت"],[20,"hard","سخت"],[20,"include","شامل شدن"],[20,"let","اجازه دادن"],[20,"moment","لحظه"],[20,"power","قدرت"],[20,"provide","فراهم کردن"],[20,"report","گزارش"],[20,"seat","صندلی"],[20,"single","تنها؛ مجرد"],[20,"system","سیستم"],[20,"through","از طریق"],[20,"which","کدام؛ که"],[21,"apple","سیب"],[21,"blue","آبی"],[21,"clock","ساعت"],[21,"colour","رنگ"],[21,"different","متفاوت"],[21,"earth","زمین"],[21,"film","فیلم"],[21,"glad","خوشحال"],[21,"hour","ساعت"],[21,"just","فقط"],[21,"love","عشق؛ دوست داشتن"],[21,"number","عدد"],[21,"pencil","مداد"],[21,"quick","سریع"],[21,"rain","باران"],[21,"simple","ساده"],[21,"summer","تابستان"],[21,"town","شهر"],[21,"tree","درخت"],[21,"window","پنجره"],[22,"address","نشانی"],[22,"building","ساختمان"],[22,"computer","کامپیوتر"],[22,"cross","عبور کردن؛ صلیب"],[22,"desk","میز کار"],[22,"ear","گوش"],[22,"fish","ماهی"],[22,"glass","شیشه؛ لیوان"],[22,"ice","یخ"],[22,"key","کلید"],[22,"minute","دقیقه"],[22,"office","دفتر"],[22,"parent","پدر یا مادر"],[22,"post","پست؛ نامه"],[22,"rock","سنگ"],[22,"search","جستجو کردن"],[22,"sport","ورزش"],[22,"tea","چای"],[22,"valley","دره"],[22,"walk","راه رفتن"],[23,"airport","فرودگاه"],[23,"baby","نوزاد"],[23,"card","کارت"],[23,"central","مرکزی"],[23,"direction","جهت"],[23,"dollar","دلار"],[23,"fruit","میوه"],[23,"gift","هدیه"],[23,"high","بلند، مرتفع"],[23,"illness","بیماری"],[23,"milk","شیر"],[23,"not","نه"],[23,"piece","قطعه"],[23,"protect","محافظت کردن"],[23,"race","مسابقه؛ نژاد"],[23,"since","از زمانِ؛ چون"],[23,"slow","کند"],[23,"smile","لبخند"],[23,"ticket","بلیط"],[23,"well","خوب؛ چاه"],[24,"accident","تصادف"],[24,"blood","خون"],[24,"business","کسب و کار"],[24,"during","در طولِ"],[24,"even","حتی"],[24,"floor","کف"],[24,"general","عمومی؛ ژنرال"],[24,"choose","انتخاب کردن"],[24,"inform","اطلاع دادن"],[24,"little","کوچک؛ کمی"],[24,"meeting","ملاقات"],[24,"order","سفارش؛ دستور"],[24,"party","مهمانی؛ جشن"],[24,"pink","صورتی"],[24,"reply","پاسخ"],[24,"snow","برف"],[24,"sugar","قند"],[24,"travel","سفر کردن"],[24,"virus","ویروس"],[24,"watch","تماشا کردن"],[25,"another","یکی دیگر"],[25,"believe","باور کردن"],[25,"both","هر دو"],[25,"crazy","دیوانه"],[25,"cup","فنجان"],[25,"decide","تصمیم گرفتن"],[25,"ever","تا حالا، هرگز"],[25,"field","رشته"],[25,"heart","قلب"],[25,"imagine","تصور کردن"],[25,"line","خط"],[25,"meat","گوشت"],[25,"over","بالای؛ تمام‌شده"],[25,"pull","کشیدن"],[25,"ring","حلقه؛ زنگ زدن"],[25,"sell","فروختن"],[25,"similar","مشابه"],[25,"speed","سرعت"],[25,"than","از (در مقایسه)"],[25,"your","مالِ شما"],[26,"above","در بالا"],[26,"begin","شروع کردن"],[26,"century","قرن"],[26,"consider","در نظر گرفتن"],[26,"dangerous","خطرناک"],[26,"dark","تاریک"],[26,"exchange","مبادله کردن"],[26,"government","دولت"],[26,"hear","شنیدن"],[26,"jump","پریدن"],[26,"material","ماده"],[26,"near","نزدیک"],[26,"past","گذشته"],[26,"produce","تولید کردن"],[26,"remove","برداشتن"],[26,"secret","راز"],[26,"song","آهنگ"],[26,"television","تلویزیون"],[26,"value","ارزش"],[26,"when","وقتی که؛ کِی"],[27,"arm","بازو"],[27,"behind","پشت"],[27,"case","مورد"],[27,"collect","جمع کردن"],[27,"draw","نقاشی کشیدن"],[27,"examine","معاینه کردن"],[27,"fall","افتادن؛ پاییز"],[27,"grow","رشد کردن"],[27,"immediately","بلافاصله"],[27,"low","کم"],[27,"mind","ذهن"],[27,"off","خاموش؛ دور"],[27,"pass","گذشتن؛ قبول شدن"],[27,"radio","رادیو"],[27,"shoe","کفش"],[27,"station","ایستگاه"],[27,"sure","مطمئن"],[27,"test","آزمون"],[27,"usual","معمول"],[27,"while","در حالی که"],[28,"ago","پیش"],[28,"along","در امتداد"],[28,"bear","خرس؛ تحمل کردن"],[28,"condition","وضعیت"],[28,"direct","مستقیم"],[28,"edge","لبه"],[28,"fine","خوب؛ جریمه"],[28,"half","نیم"],[28,"chicken","مرغ"],[28,"increase","افزایش دادن"],[28,"magazine","مجله"],[28,"nature","طبیعت"],[28,"plate","بشقاب"],[28,"poor","فقیر"],[28,"respect","احترام"],[28,"sharp","تیز"],[28,"sometimes","گاهی"],[28,"still","هنوز"],[28,"tall","بلند قد"],[28,"would","(فعل کمکی) -می‌خواست / -ی"],[29,"add","اضافه کردن"],[29,"among","در میان"],[29,"built","ساخته شده (ساختن)"],[29,"common","رایج؛ مشترک"],[29,"depend","بستگی داشتن"],[29,"early","زود"],[29,"fly","پرواز کردن"],[29,"happen","اتفاق افتادن"],[29,"check","بررسی کردن"],[29,"introduce","معرفی کردن"],[29,"less","کمتر"],[29,"mark","علامت"],[29,"patient","صبور"],[29,"perhaps","شاید"],[29,"rise","بالا آمدن"],[29,"sense","حس؛ معنا"],[29,"short","کوتاه"],[29,"state","حالت؛ ایالت"],[29,"turn","چرخیدن؛ نوبت"],[29,"will","(فعل کمکی آینده)؛ اراده"],[30,"act","عمل کردن"],[30,"appear","ظاهر شدن"],[30,"break","شکستن؛ استراحت"],[30,"course","دوره"],[30,"court","دادگاه"],[30,"discuss","بحث کردن"],[30,"effect","اثر"],[30,"form","فرم"],[30,"hold","نگه داشتن"],[30,"insect","حشره"],[30,"mean","معنی دادن؛ منظور داشتن"],[30,"once","یک بار"],[30,"purpose","هدف"],[30,"really","واقعاً"],[30,"ride","سوار شدن"],[30,"situation","وضعیت"],[30,"success","موفقیت"],[30,"though","اگرچه"],[30,"upon","بر"],[30,"war","جنگ"],[31,"afternoon","بعد از ظهر"],[31,"busy","مشغول"],[31,"coffee","قهوه"],[31,"detail","جزئیات"],[31,"especially","بخصوص"],[31,"finish","تمام کردن"],[31,"ground","زمین"],[31,"holiday","تعطیلات"],[31,"choice","انتخاب"],[31,"kitchen","آشپزخانه"],[31,"lesson","درس"],[31,"music","موسیقی"],[31,"orange","نارنجی"],[31,"perfect","کامل"],[31,"request","درخواست"],[31,"season","فصل"],[31,"sick","بیمار"],[31,"tomorrow","فردا"],[31,"welcome","خوش آمدید"],[31,"yesterday","دیروز"],[32,"agree","موافقت کردن"],[32,"bridge","پل"],[32,"cake","کیک"],[32,"customer","مشتری"],[32,"date","تاریخ"],[32,"enter","وارد شدن"],[32,"future","آینده"],[32,"gentleman","آقا"],[32,"hair","مو"],[32,"image","تصویر"],[32,"language","زبان"],[32,"market","بازار"],[32,"plane","هواپیما"],[32,"private","خصوصی"],[32,"restaurant","رستوران"],[32,"size","اندازه"],[32,"sky","آسمان"],[32,"smart","باهوش"],[32,"thank","تشکر کردن"],[32,"weather","هوا"],[33,"actor","بازیگر"],[33,"bottle","بطری"],[33,"cloth","پارچه"],[33,"coat","کت"],[33,"destroy","نابود کردن"],[33,"everywhere","همه‌جا"],[33,"finger","انگشت"],[33,"guide","راهنما"],[33,"improve","بهتر کردن"],[33,"knife","چاقو"],[33,"large","بزرگ"],[33,"mistake","اشتباه"],[33,"ocean","اقیانوس"],[33,"plant","گیاه"],[33,"repeat","تکرار کردن"],[33,"salt","نمک"],[33,"special","خاص"],[33,"teach","آموزش دادن"],[33,"uncle","عمو، دایی"],[33,"winter","زمستان"],[34,"angry","خشمگین"],[34,"article","مقاله"],[34,"build","ساختن"],[34,"dirty","کثیف"],[34,"except","جز"],[34,"famous","معروف"],[34,"gas","گاز"],[34,"hotel","هتل"],[34,"cheap","ارزان"],[34,"interview","مصاحبه"],[34,"moon","ماه"],[34,"nice","خوب"],[34,"prepare","آماده کردن"],[34,"prison","زندان"],[34,"rice","برنج"],[34,"seem","به نظر رسیدن"],[34,"skirt","دامن"],[34,"strange","عجیب"],[34,"train","قطار؛ آموزش دادن"],[34,"warm","گرم"],[35,"account","حساب"],[35,"bird","پرنده"],[35,"cloud","ابر"],[35,"comfortable","راحت"],[35,"damage","خسارت"],[35,"dust","گرد و غبار"],[35,"exercise","ورزش"],[35,"favourite","مورد علاقه"],[35,"hospital","بیمارستان"],[35,"joke","شوخی"],[35,"message","پیام"],[35,"night","شب"],[35,"paint","رنگ کردن؛ نقاشی کردن"],[35,"pleasure","لذت"],[35,"relationship","ارتباط"],[35,"science","علم"],[35,"serious","جدی"],[35,"spend","سپری کردن"],[35,"tired","خسته"],[35,"wrong","اشتباه"],[36,"amount","میزان"],[36,"bank","بانک"],[36,"brown","قهوه‌ای"],[36,"crowd","جمعیت"],[36,"deal","معامله"],[36,"engine","موتور"],[36,"follow","دنبال کردن"],[36,"chocolate","شکلات"],[36,"individual","فرد؛ فردی"],[36,"left","چپ؛ ترک کرد"],[36,"meal","وعده غذایی"],[36,"oil","روغن"],[36,"pain","درد"],[36,"probably","احتمالاً"],[36,"replace","جایگزین کردن"],[36,"society","جامعه"],[36,"square","مربع"],[36,"step","گام"],[36,"temperature","دما"],[36,"university","دانشگاه"],[37,"accept","پذیرفتن"],[37,"advance","پیشرفت"],[37,"bag","کیسه"],[37,"captain","ناخدا"],[37,"centre","مرکز"],[37,"demand","تقاضا"],[37,"enemy","دشمن"],[37,"factory","کارخانه"],[37,"hungry","گرسنه"],[37,"illegal","غیرقانونی"],[37,"law","قانون"],[37,"nose","بینی"],[37,"petrol","بنزین"],[37,"proud","مفتخر، سربلند"],[37,"responsible","مسئول"],[37,"store","فروشگاه"],[37,"successful","موفق"],[37,"swim","شنا کردن"],[37,"top","بالا، رأس"],[37,"win","برنده شدن"],[38,"available","در دسترس"],[38,"boat","قایق"],[38,"borrow","قرض گرفتن"],[38,"coast","ساحل"],[38,"cream","خامه؛ کرم"],[38,"design","طرح"],[38,"expression","عبارت؛ حالت چهره"],[38,"farm","مزرعه"],[38,"history","تاریخ"],[38,"injure","زخمی کردن"],[38,"map","نقشه"],[38,"obtain","به دست آوردن"],[38,"peaceful","مسالمت آمیز"],[38,"practise","تمرین کردن"],[38,"recently","به تازگی"],[38,"shape","شکل"],[38,"silver","نقره"],[38,"smoke","دود"],[38,"touch","لمس کردن"],[38,"wash","شستن"],[39,"advantage","مزیت"],[39,"attack","حمله کردن"],[39,"butter","کره"],[39,"club","باشگاه"],[39,"college","دانشکده"],[39,"degree","درجه؛ مدرک"],[39,"escape","فرار کردن"],[39,"gate","دروازه"],[39,"independent","مستقل"],[39,"listen","گوش دادن"],[39,"marry","ازدواج کردن"],[39,"object","شیء؛ اعتراض کردن"],[39,"path","مسیر"],[39,"quiet","ساکت"],[39,"refuse","امتناع کردن"],[39,"subject","موضوع"],[39,"supply","عرضه"],[39,"taste","مزه؛ چشیدن"],[39,"usually","معمولا"],[39,"vegetable","سبزیجات"],[40,"arrange","ترتیب دادن"],[40,"below","در زیر"],[40,"cigarette","سیگار"],[40,"cottage","کلبه"],[40,"department","بخش"],[40,"earn","به دست آوردن (درآمد)"],[40,"front","جلو"],[40,"gentle","ملایم"],[40,"hat","کلاه"],[40,"instrument","ابزار؛ ساز"],[40,"machine","دستگاه"],[40,"newspaper","روزنامه"],[40,"parcel","بسته"],[40,"religion","دین"],[40,"repair","تعمیر کردن"],[40,"serve","خدمت کردن؛ سرو کردن"],[40,"shoulder","شانه"],[40,"trip","سفر"],[40,"village","روستا"],[40,"wall","دیوار"],[41,"arrive","رسیدن"],[41,"born","به دنیا آمده"],[41,"clothes","لباس ها"],[41,"correct","درست"],[41,"double","دو برابر"],[41,"English","انگلیسی"],[41,"forget","فراموش کردن"],[41,"goal","هدف"],[41,"hate","متنفر بودن"],[41,"kill","کشتن"],[41,"last","آخرین؛ دوام آوردن"],[41,"main","اصلی"],[41,"pair","جفت"],[41,"promise","قول دادن"],[41,"regular","منظم"],[41,"somewhere","جایی"],[41,"space","فضا"],[41,"these","اینها"],[41,"useful","مفید"],[41,"without","بدون"],[42,"animal","حیوان"],[42,"beer","آبجو"],[42,"calm","آرام"],[42,"copy","کپی کردن؛ نسخه"],[42,"dish","ظرف"],[42,"express","بیان کردن"],[42,"foreign","خارجی"],[42,"guess","حدس زدن"],[42,"husband","شوهر"],[42,"lie","دروغ گفتن؛ دراز کشیدن"],[42,"mine","مالِ من"],[42,"opinion","نظر"],[42,"passenger","مسافر"],[42,"press","فشار دادن؛ مطبوعات"],[42,"rule","قانون"],[42,"sign","نشانه؛ امضا کردن"],[42,"support","حمایت کردن"],[42,"those","آن‌ها (اشاره)"],[42,"wonderful","فوق العاده"],[42,"year","سال"],[43,"afraid","ترسیده"],[43,"board","تخته"],[43,"circle","دایره"],[43,"count","شمردن"],[43,"death","مرگ"],[43,"discover","كشف كردن"],[43,"funny","خنده دار"],[43,"guest","مهمان"],[43,"horse","اسب"],[43,"lake","دریاچه"],[43,"modern","مدرن، نوین"],[43,"necessary","لازم"],[43,"plenty","فراوان"],[43,"profit","سود"],[43,"reduce","کاستن"],[43,"share","به اشتراک گذاشتن؛ سهم"],[43,"steal","دزدیدن"],[43,"trust","اعتماد کردن"],[43,"wish","آرزو کردن"],[43,"young","جوان"],[44,"admire","تحسین کردن"],[44,"allow","اجازه دادن"],[44,"battle","نبرد"],[44,"climb","بالا رفتن"],[44,"complete","کامل"],[44,"divide","تقسیم کردن"],[44,"effort","تلاش"],[44,"fresh","تازه"],[44,"hole","سوراخ"],[44,"indeed","در واقع"],[44,"marriage","ازدواج"],[44,"outside","خارج از"],[44,"pleasant","دلپذیر"],[44,"point","نقطه؛ اشاره کردن"],[44,"recent","اخیر"],[44,"secretary","منشی"],[44,"sing","آواز خواندن"],[44,"soft","نرم"],[44,"third","سوم"],[44,"various","مختلف"],[45,"adventure","ماجرا"],[45,"although","با اينكه"],[45,"bottom","پایین"],[45,"coin","سکه"],[45,"comfort","آسایش"],[45,"drop","رها کردن"],[45,"equal","برابر"],[45,"gun","تفنگ"],[45,"intelligent","باهوش"],[45,"join","پیوستن"],[45,"laugh","خندیدن"],[45,"middle","وسط"],[45,"perform","اجرا کردن"],[45,"plain","ساده؛ دشت"],[45,"row","ردیف"],[45,"soldier","سرباز"],[45,"surface","سطح"],[45,"thick","ضخیم"],[45,"until","تا (وقتی که)"],[45,"wild","وحشی"],[46,"attempt","تلاش کردن"],[46,"bill","صورتحساب"],[46,"breathe","نفس کشیدن"],[46,"cook","پختن"],[46,"defend","دفاع کردن"],[46,"fat","چربی"],[46,"grey","خاکستری"],[46,"hot","داغ"],[46,"character","شخصیت"],[46,"import","وارد کردن"],[46,"lose","از دست دادن"],[46,"mountain","کوه"],[46,"operation","عملیات؛ عمل جراحی"],[46,"prize","جایزه"],[46,"risk","خطر"],[46,"safe","امن"],[46,"suddenly","ناگهان"],[46,"suit","کت و شلوار"],[46,"type","نوع"],[46,"wood","چوب"],[47,"area","منطقه"],[47,"asleep","خواب"],[47,"bath","حمام"],[47,"careless","بی‌دقت"],[47,"delay","تأخیر"],[47,"event","رویداد"],[47,"foot","پا"],[47,"hide","پنهان کردن"],[47,"chain","زنجیر"],[47,"international","بین المللی"],[47,"match","مسابقه؛ جور بودن"],[47,"nervous","عصبی"],[47,"pity","ترحم"],[47,"prove","ثابت كردن"],[47,"raise","بالا بردن"],[47,"shut","بستن"],[47,"smell","بو"],[47,"straight","مستقیم"],[47,"trade","تجارت"],[47,"variety","تنوع"],[48,"admit","اقرار کردن"],[48,"attend","شرکت کردن، حضور یافتن"],[48,"branch","شاخه"],[48,"coal","زغال‌سنگ"],[48,"consist","تشکیل شدن"],[48,"declare","اعلام کردن"],[48,"exact","دقیق"],[48,"farmer","مزرعه دار"],[48,"instead","بجای"],[48,"jacket","ژاکت"],[48,"leg","پا"],[48,"metal","فلز"],[48,"opposite","مقابل"],[48,"pound","پوند"],[48,"roll","غلتیدن"],[48,"score","نمره"],[48,"shoot","شلیک کردن"],[48,"speech","سخن، گفتار"],[48,"toilet","توالت"],[48,"whose","مالِ چه کسی؛ که ...ش"],[49,"attitude","نگرش"],[49,"brave","شجاع"],[49,"contain","شامل بودن"],[49,"doubt","شک"],[49,"experience","تجربه"],[49,"flat","صاف؛ آپارتمان"],[49,"guard","نگهبان"],[49,"heavy","سنگین"],[49,"charge","هزینه؛ شارژ کردن"],[49,"iron","آهن؛ اتو"],[49,"medicine","دارو"],[49,"noise","سر و صدا"],[49,"politics","سیاست"],[49,"pour","ریختن"],[49,"rush","عجله کردن"],[49,"smooth","صاف"],[49,"spread","پخش کردن"],[49,"suggest","پیشنهاد دادن"],[49,"trouble","مشکل"],[49,"west","غرب"],[50,"average","میانگین"],[50,"belong","تعلق داشتن"],[50,"certainly","قطعا"],[50,"crime","جرم"],[50,"duty","وظیفه"],[50,"either","هر یک (از دو)؛ یا"],[50,"fail","شکست خوردن"],[50,"health","سلامتی"],[50,"influence","نفوذ"],[50,"leader","رهبر"],[50,"measure","اندازه گرفتن"],[50,"offer","پیشنهاد"],[50,"pile","کُپه، توده"],[50,"regard","در نظر گرفتن؛ احترام"],[50,"rough","خشن"],[50,"series","مجموعه، سری"],[50,"spoil","خراب کردن"],[50,"spot","نقطه؛ لکه"],[50,"thin","لاغر"],[50,"vote","رأی دادن"]];
+{
+const $=s=>document.querySelector(s);
+const fa=n=>Number(n).toLocaleString('fa-IR');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='bagh-loghat-v1';
+let st={k:{},lesson:1,rate:0.7,src:'lesson'};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const byL=L=>W.filter(w=>w[0]===L);
+const known=()=>Object.values(st.k).filter(v=>v===1).length;
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const FLW='<svg class="flower" viewBox="0 0 20 20" aria-label="بلدی"><g fill="var(--petal)"><circle cx="10" cy="5" r="4"/><circle cx="15" cy="9" r="4"/><circle cx="13" cy="15" r="4"/><circle cx="7" cy="15" r="4"/><circle cx="5" cy="9" r="4"/></g><circle cx="10" cy="10.5" r="3" fill="#ffc93c"/></svg>';
 
-const BASE = RAW.trim().split('\n').map(l => { const i = l.indexOf(':'); return { en: l.slice(0, i).trim(), fa: l.slice(i + 1).trim() }; });
-
-const $ = s => document.querySelector(s);
-const DAY = 864e5;
-const IV = [0, 0, 1, 3, 7, 14, 30]; // days per Leitner box
-const KEY = 'loghatyar-v1';
-const faN = n => Number(n).toLocaleString('fa-IR');
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const k = w => w.en.toLowerCase();
-const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function defaults(){ return { p:{}, custom:[], set:{dir:'en', perDay:20, order:'list', autoSpeak:'off', theme:'auto'}, day:{d:'', n:0, x:0}, hist:{} }; }
-function load(){
-  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) { const d = defaults(); return { ...d, ...s, set:{...d.set, ...(s.set||{})}, day:{...d.day, ...(s.day||{})} }; } } catch(e) {}
-  return defaults();
-}
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
-let S = load();
-
-function todayKey(t = new Date()){ return t.getFullYear() + '-' + (t.getMonth()+1) + '-' + t.getDate(); }
-function resetDay(){ const t = todayKey(); if (S.day.d !== t) { S.day = {d:t, n:0, x:0}; save(); } }
-function applyTheme(){ const t = S.set.theme; if (t === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t; }
-applyTheme();
-
-let WORDS = [];
-function rebuildWords(){
-  const seen = new Set(); WORDS = [];
-  for (const w of BASE.concat(S.custom.map(([en, fa]) => ({en, fa, c:1})))) {
-    const key = k(w); if (!key || seen.has(key)) continue; seen.add(key); WORDS.push(w);
-  }
-}
-const P = w => S.p[k(w)] || {};
-
-function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200); }
-
-/* speech */
-let voice = null;
-function pickVoice(){ const vs = speechSynthesis.getVoices(); voice = vs.find(v => /en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null; }
-if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-function speak(t){
-  if (!('speechSynthesis' in window)) { toast('مرورگر شما از پخش تلفظ پشتیبانی نمی‌کند'); return; }
+/* ---- speech ---- */
+let voice=null;
+const pickVoice=()=>{if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]US/i.test(x.lang)&&/Google|Samantha|Natural|Aria|Jenny/i.test(x.name))||v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null};
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(t,done){
+  if(!('speechSynthesis' in window)){done&&done();return}
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; if (voice) u.voice = voice; u.rate = .9;
+  const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=st.rate;u.pitch=1;
+  if(done){u.onend=done;u.onerror=done}
   speechSynthesis.speak(u);
 }
 
-function streak(){
-  let n = 0; const d = new Date();
-  if (!S.hist[todayKey(d)]) d.setDate(d.getDate() - 1);
-  while (S.hist[todayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
-  return n;
-}
-function renderHeader(){
-  const t = S.hist[todayKey()] || 0, s = streak();
-  $('#todayBadge').innerHTML = `امروز <b>${faN(t)}</b> کارت` + (s ? `<br><b>${faN(s)}</b> روز پیاپی` : '');
-}
-
-/* ---------- Study ---------- */
-let mode = 'daily', queue = [], cur = null, flipped = false;
-const card = $('#card'), inner = $('#inner');
-
-function buildQueue(){
-  resetDay();
-  const now = Date.now();
-  if (mode === 'star') {
-    queue = shuffle(WORDS.filter(w => P(w).s));
-  } else {
-    const due = WORDS.filter(w => { const p = P(w); return p.b && p.d <= now; })
-      .sort((a, b) => P(a).b - P(b).b || P(a).d - P(b).d);
-    const left = Math.max(0, S.set.perDay + (S.day.x || 0) - S.day.n);
-    let fresh = WORDS.filter(w => !P(w).b);
-    fresh = (S.set.order === 'random' ? shuffle(fresh) : fresh).slice(0, left);
-    queue = []; let i = 0, j = 0;
-    while (i < due.length || j < fresh.length) {
-      for (let n = 0; n < 3 && i < due.length; n++) queue.push(due[i++]);
-      if (j < fresh.length) queue.push(fresh[j++]);
-    }
+/* ---- garden ---- */
+const cv=$('#g'),ctx=cv.getContext('2d');
+let rs=7;const rnd=()=>(rs=(rs*16807)%2147483647)/2147483647;
+const SP=Array.from({length:1000},()=>({x:rnd(),y:rnd(),c:Math.floor(rnd()*5),s:rnd()}));
+const COLS=['#ff5d8f','#ffc93c','#ffffff','#b48cff','#ff8a5b'];
+let grow={i:-1,t:1};
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+function drawGarden(){
+  const r=devicePixelRatio||1,Wd=cv.clientWidth,H=cv.clientHeight;
+  cv.width=Wd*r;cv.height=H*r;ctx.setTransform(r,0,0,r,0,0);
+  const d=isDark();
+  let g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,d?'#0e1b33':'#9fd8f0');g.addColorStop(.6,d?'#1d3550':'#e3f4f0');
+  ctx.fillStyle=g;ctx.fillRect(0,0,Wd,H);
+  if(d){ctx.fillStyle='rgba(255,255,255,.8)';for(let i=0;i<40;i++){const x=(i*97%100)/100*Wd,y=(i*53%45)/100*H;ctx.fillRect(x,y,1.4,1.4)}
+    ctx.fillStyle='#f4f1d0';ctx.beginPath();ctx.arc(Wd*.42,H*.24,18,0,7);ctx.fill();ctx.fillStyle='#0e1b33';ctx.beginPath();ctx.arc(Wd*.42+7,H*.24-5,16,0,7);ctx.fill();}
+  else{const sg=ctx.createRadialGradient(Wd*.42,H*.24,4,Wd*.42,H*.24,60);sg.addColorStop(0,'rgba(255,214,90,1)');sg.addColorStop(.35,'rgba(255,214,90,.9)');sg.addColorStop(.36,'rgba(255,214,90,.25)');sg.addColorStop(1,'rgba(255,214,90,0)');ctx.fillStyle=sg;ctx.fillRect(0,0,Wd,H)}
+  const hill=(y0,amp,col,ph)=>{ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,H);for(let x=0;x<=Wd;x+=8)ctx.lineTo(x,y0+Math.sin(x/Wd*Math.PI*1.6+ph)*amp);ctx.lineTo(Wd,H);ctx.fill()};
+  hill(H*.52,12,d?'#1f4a33':'#8fd08f',0.6);
+  hill(H*.62,9,d?'#24583b':'#5db46a',2.2);
+  const top=H*.66,n=Math.min(known(),1000);
+  const idx=[];for(let i=0;i<n;i++)idx.push(i);idx.sort((a,b)=>SP[a].y-SP[b].y);
+  for(const i of idx){
+    const p=SP[i],y=top+p.y*(H-top-6),x=8+p.x*(Wd-16),k=(y-top)/(H-top);
+    let s=(2.2+k*4.2)*(0.8+p.s*.4);if(i===grow.i)s*=grow.t;
+    ctx.strokeStyle=d?'#3f8a59':'#2f7a45';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+s*1.8);ctx.stroke();
+    ctx.fillStyle=COLS[p.c];
+    for(let a=0;a<5;a++){const an=a*1.2566;ctx.beginPath();ctx.arc(x+Math.cos(an)*s*.6,y+Math.sin(an)*s*.6,s*.55,0,7);ctx.fill()}
+    ctx.fillStyle=p.c===1?'#e86a2a':'#ffc93c';ctx.beginPath();ctx.arc(x,y,s*.38,0,7);ctx.fill();
   }
-  showCard();
+  $('#cnt').textContent=fa(n);
+}
+const ro=new ResizeObserver(drawGarden);ro.observe(cv);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',drawGarden);
+new MutationObserver(drawGarden).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+function plant(){
+  grow.i=known()-1;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){grow={i:-1,t:1};drawGarden();return}
+  const t0=performance.now();
+  const step=now=>{const p=Math.min(1,(now-t0)/600);grow.t=p<.7?p/.7*1.25:1.25-(p-.7)/.3*.25;drawGarden();if(p<1)requestAnimationFrame(step);else{grow={i:-1,t:1};drawGarden()}};
+  requestAnimationFrame(step);
 }
 
-function renderCounts(){
-  if (mode === 'star') { $('#counts').innerHTML = `<span>باقی‌مانده: <b>${faN(queue.length)}</b></span>`; return; }
-  let nw = 0, rv = 0; const seenKeys = new Set();
-  for (const w of queue) { if (seenKeys.has(k(w))) continue; seenKeys.add(k(w)); P(w).b ? rv++ : nw++; }
-  $('#counts').innerHTML = `<span>مرور: <b>${faN(rv)}</b></span><span>جدید: <b>${faN(nw)}</b></span>`;
+/* ---- lessons strip ---- */
+function renderLessons(){
+  $('#lessons').innerHTML=Array.from({length:50},(_,i)=>{const L=i+1,c=byL(L).filter(w=>st.k[w[1]]===1).length;
+    return `<button class="ls${L===st.lesson?' on':''}" data-l="${L}"><small>درس</small><b>${fa(L)}</b><i><s style="width:${c/20*100}%"></s></i></button>`}).join('');
 }
+function scrollLesson(){const b=$(`.ls[data-l="${st.lesson}"]`);b&&b.scrollIntoView({block:'nearest',inline:'center'})}
+$('#lessons').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;st.lesson=+b.dataset.l;save();stopAll();renderLessons();renderLearn();if(view==='practice')newDeck()});
 
-function boxName(b){ return !b ? 'لغت جدید' : b >= 6 ? 'مسلط' : 'جعبهٔ ' + faN(b); }
-
-function showCard(){
-  renderCounts(); renderHeader();
-  cur = queue[0] || null; flipped = false;
-  inner.style.transition = 'none'; inner.classList.remove('flipped'); void inner.offsetWidth; inner.style.transition = '';
-  card.style.transition = 'none'; card.style.transform = ''; void card.offsetWidth; card.style.transition = '';
-  stamps(0);
-  const has = !!cur;
-  $('#stage').hidden = !has; $('#actShow').hidden = !has; $('#actAnswer').hidden = true; $('#swipeHint').hidden = !has; $('#empty').hidden = has;
-  if (!has) { renderEmpty(); return; }
-  const p = P(cur), enFront = S.set.dir === 'en';
-  const fw = $('#fWord'), bw = $('#bWord'), bs = $('#bSmall');
-  fw.textContent = enFront ? cur.en : cur.fa; fw.className = 'word ' + (enFront ? 'en' : 'fa');
-  bw.textContent = enFront ? cur.fa : cur.en; bw.className = 'word ' + (enFront ? 'fa' : 'en');
-  bs.textContent = enFront ? cur.en : cur.fa; bs.className = 'small ' + (enFront ? 'en' : '');
-  $('#fSpeak').hidden = !enFront;
-  $('#boxLabel').textContent = boxName(p.b);
-  $('#dots').innerHTML = [1,2,3,4,5].map(i => `<i class="${(p.b||0) > i ? 'f' : ''}"></i>`).join('');
-  $('#bStar').classList.toggle('on', !!p.s);
-  card.classList.remove('enter'); void card.offsetWidth; if (!reduced) card.classList.add('enter');
-  if (S.set.autoSpeak === 'on' && enFront) speak(cur.en);
+/* ---- learn ---- */
+function renderLearn(){
+  $('#lTitle').textContent=`درس ${fa(st.lesson)}`;
+  $('#list').innerHTML=byL(st.lesson).map((w,i)=>`<li class="w" data-i="${i}"><span class="n">${fa(i+1)}</span><span class="t"><span class="e en">${esc(w[1])}</span><span class="f">${esc(w[2])}</span></span>${st.k[w[1]]===1?FLW:''}<button class="spk" aria-label="تلفظ ${esc(w[1])}">${SPK}</button></li>`).join('');
+  document.querySelectorAll('#speed button').forEach(b=>b.classList.toggle('on',+b.dataset.r===st.rate));
 }
-
-function renderEmpty(){
-  const el = $('#empty');
-  if (mode === 'star') {
-    el.innerHTML = `<h3>هنوز لغتی نشان نکرده‌اید</h3><p>پشت هر کارت یا در فهرست لغت‌ها روی ستاره بزنید تا اینجا جمع شوند.</p><button class="btn soft" data-go="list">رفتن به فهرست لغت‌ها</button>`;
-    return;
-  }
-  const anyNew = WORDS.some(w => !P(w).b);
-  const next = WORDS.filter(w => P(w).b).map(w => P(w).d).sort((a,b) => a-b)[0];
-  let when = '';
-  if (next) { const h = Math.max(1, Math.round((next - Date.now()) / 36e5)); when = h < 24 ? `مرور بعدی حدود ${faN(h)} ساعت دیگر است.` : `مرور بعدی ${faN(Math.round(h/24))} روز دیگر است.`; }
-  el.innerHTML = `<h3>کار امروز تمام شد</h3><p>امروز ${faN(S.hist[todayKey()]||0)} کارت مرور کردید. ${when}</p>` +
-    (anyNew ? `<button class="btn main" id="moreNew">۱۰ لغت جدید دیگر</button>` : `<p>همهٔ لغت‌ها را شروع کرده‌اید. از بخش پیشرفت می‌توانید لغت تازه اضافه کنید.</p>`);
-  const b = $('#moreNew'); if (b) b.onclick = () => { S.day.x = (S.day.x || 0) + 10; save(); buildQueue(); };
-}
-
-function setActions(){ $('#actShow').hidden = flipped; $('#actAnswer').hidden = !flipped; }
-function flip(){
-  if (!cur) return; flipped = !flipped; inner.classList.toggle('flipped', flipped); setActions();
-  if (flipped && S.set.dir !== 'en' && S.set.autoSpeak === 'on') speak(cur.en);
-}
-
-function answer(ok){
-  const w = cur; if (!w) return;
-  const key = k(w); const p = S.p[key] || (S.p[key] = {});
-  const wasNew = !p.b;
-  if (ok) { p.b = wasNew ? 2 : Math.min(p.b + 1, 6); p.r = (p.r||0) + 1; }
-  else { p.b = 1; p.w = (p.w||0) + 1; }
-  p.d = Date.now() + IV[p.b] * DAY;
-  if (wasNew && mode === 'daily') S.day.n++;
-  const t = todayKey(); S.hist[t] = (S.hist[t] || 0) + 1;
-  save();
-  queue.shift();
-  if (!ok) queue.splice(Math.min(queue.length, 4), 0, w);
-  showCard();
-}
-
-function flyOut(ok){
-  if (!cur || !flipped) return;
-  if (reduced) { answer(ok); return; }
-  stamps(ok ? 1 : -1);
-  card.style.transition = 'transform .22s ease-in';
-  card.style.transform = `translateX(${ok ? 120 : -120}vw) rotate(${ok ? 18 : -18}deg)`;
-  setTimeout(() => answer(ok), 200);
-}
-function stamps(v){ $('#stampYes').style.opacity = v > 0 ? Math.min(1, v) : 0; $('#stampNo').style.opacity = v < 0 ? Math.min(1, -v) : 0; }
-
-/* drag / swipe */
-let sx = 0, sy = 0, dx = 0, dragging = false, moved = false;
-card.addEventListener('pointerdown', e => {
-  if (e.target.closest('button')) return;
-  dragging = true; moved = false; sx = e.clientX; sy = e.clientY; dx = 0;
-  try { card.setPointerCapture(e.pointerId); } catch(_) {}
-  card.style.transition = 'none';
-});
-card.addEventListener('pointermove', e => {
-  if (!dragging) return;
-  dx = e.clientX - sx;
-  if (Math.abs(dx) > 8 || Math.abs(e.clientY - sy) > 8) moved = true;
-  if (!flipped) return;
-  card.style.transform = `translateX(${dx}px) rotate(${dx / 22}deg)`;
-  stamps(dx / 110);
-});
-function endDrag(){
-  if (!dragging) return; dragging = false; card.style.transition = '';
-  if (!moved) { flip(); return; }
-  if (flipped && Math.abs(dx) > 90) flyOut(dx > 0);
-  else { card.style.transform = ''; stamps(0); }
-}
-card.addEventListener('pointerup', endDrag);
-card.addEventListener('pointercancel', () => { dragging = false; card.style.transition = ''; card.style.transform = ''; stamps(0); });
-
-$('#btnShow').onclick = flip;
-$('#btnYes').onclick = () => flyOut(true);
-$('#btnNo').onclick = () => flyOut(false);
-$('#fSpeak').onclick = e => { e.stopPropagation(); cur && speak(cur.en); };
-$('#bSpeak').onclick = e => { e.stopPropagation(); cur && speak(cur.en); };
-$('#bStar').onclick = e => {
-  e.stopPropagation(); if (!cur) return;
-  const p = S.p[k(cur)] || (S.p[k(cur)] = {}); p.s = !p.s; save();
-  $('#bStar').classList.toggle('on', p.s); toast(p.s ? 'به نشان‌شده‌ها اضافه شد' : 'از نشان‌شده‌ها حذف شد');
+$('#list').addEventListener('click',e=>{const li=e.target.closest('.w');if(!li)return;stopAll();const w=byL(st.lesson)[+li.dataset.i];
+  li.classList.add('playing');speak(w[1],()=>li.classList.remove('playing'))});
+$('#speed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.rate=+b.dataset.r;save();renderLearn();speak('Hello')});
+let playing=false;
+function stopAll(){playing=false;if('speechSynthesis' in window)speechSynthesis.cancel();document.querySelectorAll('.w.playing').forEach(x=>x.classList.remove('playing'));$('#playAll span').textContent='پخش همهٔ لغت‌های این درس'}
+$('#playAll').onclick=()=>{
+  if(playing){stopAll();return}
+  playing=true;$('#playAll span').textContent='توقف پخش';
+  const ws=byL(st.lesson),rows=document.querySelectorAll('#list .w');let i=0;
+  const next=()=>{if(!playing)return;rows.forEach(r=>r.classList.remove('playing'));if(i>=ws.length){stopAll();return}
+    const r=rows[i];r.classList.add('playing');r.scrollIntoView({block:'center',behavior:'smooth'});
+    speak(ws[i][1],()=>{i++;setTimeout(next,1100)})};
+  next();
 };
-$('#studyModes').onclick = e => {
-  const b = e.target.closest('[data-mode]'); if (!b) return;
-  mode = b.dataset.mode; document.querySelectorAll('#studyModes .chip').forEach(c => c.classList.toggle('on', c === b));
-  buildQueue();
-};
-$('#empty').addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) go(g.dataset.go); });
+$('#toPrac').onclick=()=>{st.src='lesson';save();location.hash='practice'};
 
-document.addEventListener('keydown', e => {
-  if (e.target.matches('input,textarea')) return;
-  if (view === 'study' && cur) {
-    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); }
-    else if (flipped && e.key === 'ArrowRight') flyOut(true);
-    else if (flipped && e.key === 'ArrowLeft') flyOut(false);
-  } else if (view === 'quiz' && Q && !Q.done && /^[1-4۱-۴]$/.test(e.key)) {
-    const i = '1234۱۲۳۴'.indexOf(e.key) % 4; const b = document.querySelectorAll('.opt')[i]; b && b.click();
-  }
-});
-
-/* ---------- Quiz ---------- */
-let Q = null;
-function quizIntro(){
-  const seen = WORDS.filter(w => P(w).b).length;
-  $('#v-quiz').innerHTML = `<h2>آزمون چهارگزینه‌ای</h2>
-  <div class="qcard"><p>۱۰ سؤال ${seen >= 10 ? 'از لغت‌هایی که مرور کرده‌اید' : 'از کل لغت‌ها'}. پاسخ غلط، آن لغت را برای مرور دوباره به جعبهٔ اول برمی‌گرداند.</p>
-  <button class="btn main" id="qStart" style="width:100%">شروع آزمون</button></div>`;
-  $('#qStart').onclick = startQuiz;
+/* ---- practice ---- */
+let deck=[],pos=0,score=0,seen=0,missed=[],revealed=false;
+function newDeck(){
+  const s=st.src;let pool;
+  if(s==='lesson')pool=byL(st.lesson);
+  else if(s==='mix')pool=W.filter(w=>w[0]<=Math.max(st.lesson,1)&&w[0]>=1);
+  else pool=W.filter(w=>st.k[w[1]]===0);
+  deck=shuffle(pool.slice()).slice(0,20).map(w=>({w,again:false}));pos=0;score=0;seen=0;missed=[];revealed=false;
+  $('#pTitle').textContent=s==='lesson'?`تمرین درس ${fa(st.lesson)}`:s==='mix'?`درس ۱ تا ${fa(st.lesson)}`:'لغت‌هایی که بلد نبودی';
+  document.querySelectorAll('#src button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+  renderCard();
 }
-function distractors(w, n){
-  const out = []; const pool = shuffle(WORDS.slice());
-  for (const d of pool) { if (out.length >= n) break; if (k(d) !== k(w) && d.fa !== w.fa) out.push(d); }
-  return out;
-}
-function startQuiz(){
-  const seen = WORDS.filter(w => P(w).b);
-  const pool = seen.length >= 10 ? seen : WORDS;
-  const items = shuffle(pool.slice()).slice(0, 10).map(w => ({ w, opts: shuffle([w, ...distractors(w, 3)]) }));
-  Q = { i:0, score:0, items, wrong:[], done:false, en: S.set.dir === 'en' };
-  renderQ();
-}
-function renderQ(){
-  const it = Q.items[Q.i], total = Q.items.length;
-  const qText = Q.en ? it.w.en : it.w.fa;
-  $('#v-quiz').innerHTML = `
-  <div class="qprog"><span style="width:${(Q.i/total)*100}%"></span></div>
-  <div class="qmeta"><span>سؤال ${faN(Q.i+1)} از ${faN(total)}</span><span>امتیاز ${faN(Q.score)}</span></div>
-  <div class="qcard"><p class="note" style="margin:0">معنی این لغت چیست؟</p>
-    <p class="word ${Q.en ? 'en' : 'fa'}" style="margin:6px 0">${esc(qText)}</p>
-    ${Q.en ? `<button class="iconbtn speakbig" id="qSpeak" aria-label="پخش تلفظ" style="margin:6px auto 0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>` : ''}
+$('#src').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.src=b.dataset.s;save();newDeck()});
+function renderCard(){
+  const box=$('#pBox');
+  if(!deck.length){box.innerHTML=`<div class="stage" style="cursor:default"><p class="empty">${st.src==='miss'?'لغتی در فهرست «بلد نبودم» نیست. آفرین!':'لغتی برای تمرین نیست.'}</p></div>`;return}
+  if(pos>=deck.length){finish();return}
+  const {w}=deck[pos];revealed=false;
+  box.innerHTML=`<div class="meta"><span>کارت ${fa(pos+1)} از ${fa(deck.length)}</span><span>بلد بودی: ${fa(score)}</span></div>
+  <div class="prog"><s style="width:${pos/deck.length*100}%"></s></div>
+  <div class="stage" id="card" role="button" tabindex="0" aria-label="برای دیدن معنی بزن">
+    <button class="spk" id="say" aria-label="تلفظ" style="position:absolute;top:14px;left:14px">${SPK}</button>
+    <div class="big en">${esc(w[1])}</div>
+    <div class="ans" id="ans"></div>
+    <div class="tap" id="tap">معنی‌اش را بگو. اگر بلد نبودی، روی کارت بزن.</div>
   </div>
-  <div class="opts">${it.opts.map((o, i) => `<button class="opt" data-i="${i}"><span class="n">${faN(i+1)}</span><span class="${Q.en ? '' : 'en'}">${esc(Q.en ? o.fa : o.en)}</span></button>`).join('')}</div>
-  <div id="qNext"></div>`;
-  const sp = $('#qSpeak'); if (sp) sp.onclick = () => speak(it.w.en);
-  if (Q.en && S.set.autoSpeak === 'on') speak(it.w.en);
-  document.querySelectorAll('.opt').forEach(b => b.onclick = () => pick(+b.dataset.i));
+  <div class="acts" id="acts"><button class="btn go" id="yes">بلد بودم</button><button class="btn soft" id="show">بلد نبودم، نشانم بده</button></div>`;
+  $('#say').onclick=e=>{e.stopPropagation();speak(w[1])};
+  $('#card').onclick=reveal;$('#card').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal()}};
+  $('#show').onclick=reveal;$('#yes').onclick=()=>mark(true);
+  setTimeout(()=>speak(w[1]),150);
 }
-function pick(i){
-  const it = Q.items[Q.i]; const btns = document.querySelectorAll('.opt');
-  if (btns[0].disabled) return;
-  btns.forEach(b => b.disabled = true);
-  const ci = it.opts.indexOf(it.w); btns[ci].classList.add('right');
-  if (i === ci) { Q.score++; setTimeout(nextQ, 750); }
-  else {
-    btns[i].classList.add('wrong'); Q.wrong.push(it.w);
-    const p = S.p[k(it.w)];
-    if (p && p.b) { p.b = 1; p.d = Date.now(); p.w = (p.w||0) + 1; save(); }
-    $('#qNext').innerHTML = `<button class="btn main" style="width:100%;margin-top:14px" id="qGo">سؤال بعدی</button>`;
-    $('#qGo').onclick = nextQ;
-  }
+function reveal(){
+  if(revealed)return;revealed=true;const {w}=deck[pos];
+  $('#ans').textContent=w[2];$('#tap').textContent='';
+  $('#acts').innerHTML=`<button class="btn soft" id="was">درست گفته بودم</button><button class="btn pink" id="nx">بعدی</button>`;
+  $('#was').onclick=()=>mark(true);$('#nx').onclick=()=>mark(false);
+  $('#nx').focus();
 }
-function nextQ(){
-  Q.i++;
-  if (Q.i < Q.items.length) { renderQ(); return; }
-  Q.done = true;
-  const t = Q.items.length;
-  $('#v-quiz').innerHTML = `<div class="qcard"><p class="note" style="margin:0">نتیجهٔ آزمون</p>
-    <div class="score">${faN(Q.score)} از ${faN(t)}</div>
-    <p>${Q.score === t ? 'همه را درست جواب دادید.' : Q.score >= t*.7 ? 'خوب بود. لغت‌های غلط برای مرور برگشتند.' : 'لغت‌های غلط به جعبهٔ اول رفتند تا دوباره مرور شوند.'}</p>
-    <button class="btn main" id="qAgain" style="width:100%">آزمون دوباره</button></div>
-    ${Q.wrong.length ? `<h3>لغت‌هایی که اشتباه زدید</h3><ul class="rows">${Q.wrong.map(w => `<li class="row"><span class="txt"><span class="e en">${esc(w.en)}</span><span class="f">${esc(w.fa)}</span></span><button class="iconbtn" data-say="${esc(w.en)}" aria-label="پخش تلفظ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button></li>`).join('')}</ul>` : ''}`;
-  $('#qAgain').onclick = startQuiz;
+function mark(ok){
+  const c=deck[pos],en=c.w[1];
+  if(ok){const was=st.k[en]===1;st.k[en]=1;if(!c.again)score++;if(!was){save();plant();renderLessons()}}
+  else{st.k[en]=0;if(!c.again){missed.push(c.w);deck.push({w:c.w,again:true})}renderLessons();drawGarden()}
+  save();pos++;renderCard();
 }
-$('#v-quiz').addEventListener('click', e => { const s = e.target.closest('[data-say]'); if (s) speak(s.dataset.say); });
+function finish(){
+  const total=deck.filter(c=>!c.again).length,pct=score/total;
+  const msg=pct===1?'همه را بلد بودی! عالی بود.':pct>=.75?'خیلی خوب بود. چند تا مانده تا کامل شود.':pct>=.4?'داری پیش می‌روی. یک دور دیگر بزن.':'شروع خوبی است. اول از صفحهٔ یادگیری مرورشان کن.';
+  $('#pBox').innerHTML=`<div class="stage done" style="cursor:default"><div class="tap">نتیجهٔ این دور</div><div class="big">${fa(score)} از ${fa(total)}</div><p>${msg}</p>
+   <div class="acts" style="width:100%"><button class="btn soft" id="again">یک دور دیگر</button><button class="btn go" id="nextL">${st.src==='lesson'&&st.lesson<50?'درس بعدی':'یادگیری'}</button></div></div>
+   ${missed.length?`<div class="miss"><h2 style="font-size:18px">این‌ها را بلد نبودی</h2><ul class="list">${missed.map(w=>`<li class="w" data-say="${esc(w[1])}"><span class="t"><span class="e en">${esc(w[1])}</span><span class="f">${esc(w[2])}</span></span><span class="spk">${SPK}</span></li>`).join('')}</ul></div>`:''}`;
+  $('#again').onclick=newDeck;
+  $('#nextL').onclick=()=>{if(st.src==='lesson'&&st.lesson<50){st.lesson++;save();renderLessons();renderLearn();scrollLesson()}location.hash='learn'};
+  $('#pBox').querySelectorAll('[data-say]').forEach(li=>li.onclick=()=>speak(li.dataset.say));
+}
+document.addEventListener('keydown',e=>{if(view!=='practice'||!deck.length||pos>=deck.length)return;
+  if(!revealed&&(e.key==='ArrowRight'||e.key==='y'))mark(true);
+  else if(revealed&&e.key==='ArrowLeft')mark(false)});
 
-/* ---------- List ---------- */
-let lf = 'all', lq = '', lLimit = 80;
-const SPK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>`;
-const STAR = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>`;
-function filtered(){
-  const q = lq.trim().toLowerCase();
-  return WORDS.filter(w => {
-    const p = P(w);
-    if (lf === 'new' && p.b) return false;
-    if (lf === 'learning' && !(p.b >= 1 && p.b < 6)) return false;
-    if (lf === 'mastered' && p.b !== 6) return false;
-    if (lf === 'star' && !p.s) return false;
-    if (q && !(w.en.toLowerCase().includes(q) || w.fa.includes(q))) return false;
-    return true;
-  });
+/* ---- views ---- */
+let view='learn';
+function route(){
+  view=location.hash==='#practice'?'practice':'learn';stopAll();
+  $('#learn').hidden=view!=='learn';$('#practice').hidden=view!=='practice';
+  $('#tLearn').classList.toggle('on',view==='learn');$('#tPrac').classList.toggle('on',view==='practice');
+  if(view==='practice')newDeck();else renderLearn();
 }
-function renderList(){
-  const arr = filtered();
-  $('#listInfo').textContent = `${faN(arr.length)} لغت`;
-  $('#rows').innerHTML = arr.length ? arr.slice(0, lLimit).map(w => {
-    const p = P(w);
-    return `<li class="row" data-k="${esc(k(w))}">
-      <button class="iconbtn" data-act="say" aria-label="پخش تلفظ">${SPK}</button>
-      <span class="txt"><span class="e en">${esc(w.en)}</span><span class="f">${esc(w.fa)}</span></span>
-      <span class="badge ${p.b === 6 ? 'm' : ''}">${boxName(p.b)}</span>
-      <button class="iconbtn star ${p.s ? 'on' : ''}" data-act="star" aria-label="نشان کردن">${STAR}</button>
-    </li>`; }).join('') : `<li class="row"><span class="txt f" style="padding:8px">لغتی با این جستجو پیدا نشد. املای دیگری را امتحان کنید.</span></li>`;
-  $('#more').hidden = arr.length <= lLimit;
+window.addEventListener('hashchange',route);
+renderLessons();route();scrollLesson();
 }
-$('#search').addEventListener('input', e => { lq = e.target.value; lLimit = 80; renderList(); });
-$('#listFilters').onclick = e => {
-  const b = e.target.closest('[data-f]'); if (!b) return;
-  lf = b.dataset.f; lLimit = 80; document.querySelectorAll('#listFilters .chip').forEach(c => c.classList.toggle('on', c === b)); renderList();
-};
-$('#more').onclick = () => { lLimit += 120; renderList(); };
-$('#rows').onclick = e => {
-  const b = e.target.closest('[data-act]'); if (!b) return;
-  const key = b.closest('.row').dataset.k; const w = WORDS.find(x => k(x) === key); if (!w) return;
-  if (b.dataset.act === 'say') speak(w.en);
-  else { const p = S.p[key] || (S.p[key] = {}); p.s = !p.s; save(); b.classList.toggle('on', p.s); }
-};
-
-/* ---------- Stats & settings ---------- */
-function renderStats(){
-  const counts = [0,0,0,0,0,0,0];
-  for (const w of WORDS) counts[P(w).b || 0]++;
-  const learning = counts[1]+counts[2]+counts[3]+counts[4]+counts[5];
-  $('#statGrid').innerHTML = `
-    <div><b>${faN(WORDS.length)}</b><span>کل لغت‌ها</span></div>
-    <div><b>${faN(learning)}</b><span>در حال یادگیری</span></div>
-    <div><b>${faN(counts[6])}</b><span>مسلط</span></div>
-    <div><b>${faN(S.hist[todayKey()]||0)}</b><span>مرور امروز</span></div>
-    <div><b>${faN(streak())}</b><span>روز پیاپی</span></div>
-    <div><b>${faN(Object.values(S.hist).reduce((a,b)=>a+b,0))}</b><span>کل مرورها</span></div>`;
-  const max = Math.max(1, ...counts.slice(1)); const labels = ['جدید','۱','۲','۳','۴','۵','مسلط'];
-  $('#boxes').innerHTML = counts.map((c, i) => `<div><span>${faN(c)}</span><i style="height:${i === 0 ? 6 : Math.max(3, c/max*80)}px"></i><span>${labels[i]}</span></div>`).join('');
-  document.querySelectorAll('.seg').forEach(seg => {
-    const v = String(S.set[seg.dataset.key]);
-    seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
-  });
-  $('#customInfo').textContent = S.custom.length ? `${faN(S.custom.length)} لغت افزوده‌اید.` : '';
-}
-document.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  const key = seg.dataset.key; S.set[key] = seg.dataset.num ? +b.dataset.v : b.dataset.v; save();
-  if (key === 'theme') applyTheme();
-  renderStats();
-  if (key === 'dir' || key === 'perDay' || key === 'order') buildQueue();
-}));
-
-function parseImport(txt){
-  const out = [];
-  for (const line of txt.split(/\r?\n/)) {
-    const m = line.match(/^\s*"?([^,\t:;|"]+?)"?\s*[,\t:;|]\s*"?(.+?)"?\s*$/);
-    if (m && /[a-z]/i.test(m[1])) out.push([m[1].trim(), m[2].trim()]);
-  }
-  return out;
-}
-function doImport(txt){
-  const items = parseImport(txt);
-  if (!items.length) { toast('خطی با قالب «لغت، معنی» پیدا نشد'); return; }
-  const have = new Set(WORDS.map(k)); let added = 0;
-  for (const [en, fa] of items) { if (have.has(en.toLowerCase())) continue; have.add(en.toLowerCase()); S.custom.push([en, fa]); added++; }
-  save(); rebuildWords(); renderStats(); buildQueue();
-  toast(added ? `${faN(added)} لغت اضافه شد` : 'همهٔ این لغت‌ها از قبل در فهرست بودند');
-  $('#importText').value = '';
-}
-$('#importBtn').onclick = () => doImport($('#importText').value);
-$('#importFile').onchange = e => {
-  const f = e.target.files[0]; if (!f) return;
-  const r = new FileReader(); r.onload = () => doImport(String(r.result)); r.readAsText(f, 'utf-8'); e.target.value = '';
-};
-$('#resetBtn').onclick = () => {
-  if (!confirm('همهٔ پیشرفت، نشان‌ها و آمار پاک شود؟ لغت‌های افزوده باقی می‌مانند.')) return;
-  const custom = S.custom, set = S.set; S = defaults(); S.custom = custom; S.set = set; save();
-  renderStats(); buildQueue(); toast('پیشرفت بازنشانی شد');
-};
-$('#clearCustom').onclick = () => {
-  if (!S.custom.length) { toast('لغت افزوده‌ای ندارید'); return; }
-  if (!confirm('لغت‌هایی که خودتان اضافه کرده‌اید حذف شوند؟')) return;
-  S.custom = []; save(); rebuildWords(); renderStats(); buildQueue(); toast('لغت‌های افزوده حذف شدند');
-};
-
-/* ---------- Navigation ---------- */
-let view = 'study';
-function go(v){
-  view = v;
-  document.querySelectorAll('.view').forEach(s => s.classList.toggle('active', s.id === 'v-' + v));
-  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
-  if (v === 'list') renderList();
-  if (v === 'stats') renderStats();
-  if (v === 'quiz' && (!Q || Q.done)) quizIntro();
-  if (v === 'study') { renderHeader(); if (!cur) buildQueue(); }
-  window.scrollTo(0, 0);
-}
-document.querySelector('nav.tabs').onclick = e => { const b = e.target.closest('[data-view]'); if (b) go(b.dataset.view); };
-
-rebuildWords();
-buildQueue();
 </script>
 </body>
 </html>
