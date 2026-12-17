@@ -103,6 +103,18 @@ h1{margin:0;font-size:34px;line-height:1.05;font-weight:800;color:#173222}
 .grid3 span{font-size:13px;color:var(--muted)}
 .pct{font-size:clamp(52px,16vw,72px);font-weight:800;line-height:1;color:var(--leaf);margin:6px 0}
 .best{font-size:14px;color:var(--muted)}
+.lsel{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:8px 0 10px}
+.lsel button{border:0;min-height:44px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;font-size:15px}
+.lsel button.on{background:var(--leaf);color:#fff;box-shadow:none}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.presets button{border:0;background:var(--leafsoft);border-radius:10px;padding:6px 12px;min-height:38px;font-size:14px}
+.range{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 4px;font-size:15px}
+.range select{font:inherit;font-size:16px;min-height:42px;border-radius:10px;border:0;box-shadow:inset 0 0 0 1.5px var(--line);background:var(--card);color:var(--ink);padding:0 8px}
+.range button{border:0;background:var(--ink);color:var(--bg);border-radius:10px;min-height:42px;padding:0 14px;font-weight:700}
+.sel-sum{font-size:14px;color:var(--muted);text-align:right;margin:2px 0 14px}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 6px;text-align:right}
+.sec-h b{font-size:16px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -299,35 +311,62 @@ document.addEventListener('keydown',e=>{if(view!=='practice'||!deck.length||pos>
   else if(revealed&&e.key==='ArrowLeft')mark(false)});
 
 /* ---- exam ---- */
-const EX_POOL=W.filter(w=>w[0]<=30),SEC=10;
+const SEC=10;
 let ex=null,tick=null;
 const best=()=>st.best||null;
+if(!Array.isArray(st.exL))st.exL=Array.from({length:30},(_,i)=>i+1);
+const exPool=()=>W.filter(w=>st.exL.includes(w[0]));
+function lessonText(){
+  const L=[...st.exL].sort((a,b)=>a-b);if(!L.length)return '';
+  const parts=[];let a=L[0],b=L[0];
+  for(const x of L.slice(1).concat([null])){if(x===b+1){b=x;continue}parts.push(a===b?fa(a):`${fa(a)} تا ${fa(b)}`);a=b=x}
+  return parts.join('، ');
+}
+function selSummary(){
+  const n=st.exN||30,pool=exPool().length,q=Math.min(n,pool);
+  $('#eSum').textContent=st.exL.length?`${fa(st.exL.length)} درس انتخاب شده (${lessonText()})، ${fa(pool)} لغت. ${q<n?`از این درس‌ها حداکثر ${fa(q)} سؤال ساخته می‌شود.`:''}`:'هنوز درسی انتخاب نکرده‌ای. روی شمارهٔ درس‌ها بزن.';
+  document.querySelectorAll('#eL button').forEach(x=>x.classList.toggle('on',st.exL.includes(+x.dataset.l)));
+  $('#eGo').disabled=!st.exL.length;
+}
+function setLessons(arr){st.exL=[...new Set(arr)].sort((a,b)=>a-b);save();selSummary()}
 function examIntro(){
   clearInterval(tick);ex=null;
-  const b=best();
-  $('#eBox').innerHTML=`<div class="q"><h2 style="margin:0;font-size:24px">امتحان ۳۰ درس اول</h2>
-   <p class="dir" style="margin:4px 0 0">${fa(600)} لغت، سؤال‌ها تصادفی</p>
-   <ul class="rules"><li>برای هر سؤال فقط ${fa(SEC)} ثانیه وقت داری.</li>
+  const b=best(),opts=Array.from({length:50},(_,i)=>`<option value="${i+1}">${fa(i+1)}</option>`).join('');
+  $('#eBox').innerHTML=`<div class="q"><h2 style="margin:0;font-size:24px">امتحان</h2>
+   <p class="dir" style="margin:4px 0 0">درس‌ها را خودت انتخاب کن، سؤال‌ها تصادفی می‌آیند</p>
+   <div class="sec-h"><b>کدام درس‌ها؟</b></div>
+   <div class="presets"><button data-p="1-10">درس ۱ تا ۱۰</button><button data-p="1-30">درس ۱ تا ۳۰</button><button data-p="1-50">همهٔ ۵۰ درس</button><button data-p="none">پاک کردن</button></div>
+   <div class="range"><span>از درس</span><select id="rFrom">${opts}</select><span>تا درس</span><select id="rTo">${opts}</select><button id="rAdd">اضافه کن</button></div>
+   <div class="lsel" id="eL">${Array.from({length:50},(_,i)=>`<button data-l="${i+1}" aria-label="درس ${fa(i+1)}">${fa(i+1)}</button>`).join('')}</div>
+   <p class="sel-sum" id="eSum"></p>
+   <div class="sec-h"><b>تعداد سؤال</b></div>
+   <div class="seg" id="eN" style="margin-bottom:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))"><button data-n="30">۳۰</button><button data-n="50">۵۰</button><button data-n="100">۱۰۰</button><button data-n="500">۵۰۰</button></div>
+   <ul class="rules"><li>برای هر سؤال ${fa(SEC)} ثانیه وقت داری.</li>
    <li>بعضی سؤال‌ها انگلیسی‌اند و باید معنی فارسی را پیدا کنی، بعضی فارسی‌اند و باید کلمهٔ انگلیسی را پیدا کنی.</li>
    <li>گزینه‌های غلط شبیه جواب درست انتخاب شده‌اند.</li>
    <li>مثل کنکور نمرهٔ منفی دارد: هر سه جواب غلط، یک جواب درست را پاک می‌کند. اگر مطمئن نیستی، بگذار وقت تمام شود.</li></ul>
-   <div class="dir" style="text-align:right;margin-bottom:6px">تعداد سؤال</div><div class="seg" id="eN" style="margin-bottom:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))"><button data-n="30">۳۰</button><button data-n="50">۵۰</button><button data-n="100">۱۰۰</button><button data-n="500">۵۰۰</button></div>
    <button class="btn go" id="eGo" style="width:100%">شروع امتحان</button>
-   ${b?`<p class="best">بهترین نمرهٔ تو: ${fa(b)}٪</p>`:''}</div>`;
+   ${b!=null?`<p class="best">بهترین نمرهٔ تو: ${fa(b)}٪</p>`:''}</div>`;
   const n=st.exN||30;
-  document.querySelectorAll('#eN button').forEach(x=>{x.classList.toggle('on',+x.dataset.n===n);x.onclick=()=>{st.exN=+x.dataset.n;save();examIntro()}});
+  document.querySelectorAll('#eN button').forEach(x=>{x.classList.toggle('on',+x.dataset.n===n);x.onclick=()=>{st.exN=+x.dataset.n;save();document.querySelectorAll('#eN button').forEach(y=>y.classList.toggle('on',y===x));selSummary()}});
+  $('#eL').onclick=e=>{const x=e.target.closest('[data-l]');if(!x)return;const L=+x.dataset.l;setLessons(st.exL.includes(L)?st.exL.filter(y=>y!==L):st.exL.concat(L))};
+  document.querySelectorAll('.presets button').forEach(x=>x.onclick=()=>{const p=x.dataset.p;if(p==='none')return setLessons([]);const [a,b]=p.split('-').map(Number);setLessons(Array.from({length:b-a+1},(_,i)=>a+i))});
+  const L=[...st.exL].sort((a,b)=>a-b);$('#rFrom').value=L[0]||1;$('#rTo').value=L[L.length-1]||10;
+  $('#rAdd').onclick=()=>{let a=+$('#rFrom').value,b=+$('#rTo').value;if(a>b)[a,b]=[b,a];setLessons(st.exL.concat(Array.from({length:b-a+1},(_,i)=>a+i)))};
   $('#eGo').onclick=startExam;
+  selSummary();
 }
-function similar(w,toEn){
+function similar(w,toEn,pool){
   const key=toEn?w[1].toLowerCase():w[2];
+  const src=pool.length>=12?pool:W;
   const score=d=>{if(toEn){const e=d[1].toLowerCase();let s=0;if(e[0]===key[0])s+=3;if(e.slice(0,2)===key.slice(0,2))s+=2;s-=Math.abs(e.length-key.length)*.5;return s+Math.random()*2}
     return (Math.abs(d[0]-w[0])<=2?3:0)+(d[2].length===key.length?1:0)+Math.random()*2};
-  const cand=EX_POOL.filter(d=>d!==w&&d[2]!==w[2]&&d[1]!==w[1]).map(d=>[score(d),d]).sort((x,y)=>y[0]-x[0]).slice(0,10).map(x=>x[1]);
+  const cand=src.filter(d=>d!==w&&d[2]!==w[2]&&d[1]!==w[1]).map(d=>[score(d),d]).sort((x,y)=>y[0]-x[0]).slice(0,10).map(x=>x[1]);
   return shuffle(cand).slice(0,3);
 }
 function startExam(){
-  const n=st.exN||30;
-  ex={qs:shuffle(EX_POOL.slice()).slice(0,n).map(w=>{const toEn=Math.random()<.45;return{w,toEn,opts:shuffle([w,...similar(w,toEn)]),res:null}}),i:0,t0:Date.now()};
+  const n=st.exN||30,pool=exPool();if(!pool.length)return;
+  ex={qs:shuffle(pool.slice()).slice(0,n).map(w=>{const toEn=Math.random()<.45;return{w,toEn,opts:shuffle([w,...similar(w,toEn,pool)]),res:null}}),i:0,t0:Date.now()};
   showQ();
 }
 function fmt(ms){const s=Math.floor(ms/1000);return fa(Math.floor(s/60))+':'+fa(s%60).padStart(2,'۰')}
@@ -363,7 +402,7 @@ function examEnd(){
   clearInterval(tick);
   const qs=ex.qs,n=qs.length||1,ok=qs.filter(q=>q.res==='ok').length,bad=qs.filter(q=>q.res==='bad').length,blank=qs.filter(q=>q.res==='blank').length;
   const pct=Math.max(-33,Math.round((3*ok-bad)/(3*n)*100));
-  const isBest=qs.length>=30&&(!st.best||pct>st.best);if(isBest){st.best=pct}save();
+  const isBest=qs.length>=20&&(!st.best||pct>st.best);if(isBest){st.best=pct}save();
   drawGarden();renderLessons();
   const msg=pct>=85?'فوق‌العاده! این ۳۰ درس را واقعاً بلدی.':pct>=60?'خیلی خوب. چند لغت مانده تا عالی شوی.':pct>=35?'بد نیست. لغت‌های غلط را تمرین کن و دوباره امتحان بده.':'هنوز جای کار دارد. اول درس‌ها را مرور کن.';
   const wrong=qs.filter(q=>q.res!=='ok').map(q=>q.w);
