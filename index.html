@@ -299,7 +299,7 @@ document.addEventListener('keydown',e=>{if(view!=='practice'||!deck.length||pos>
   else if(revealed&&e.key==='ArrowLeft')mark(false)});
 
 /* ---- exam ---- */
-const EX_POOL=W.filter(w=>w[0]<=30),SEC=7;
+const EX_POOL=W.filter(w=>w[0]<=30),SEC=10;
 let ex=null,tick=null;
 const best=()=>st.best||null;
 function examIntro(){
@@ -311,7 +311,7 @@ function examIntro(){
    <li>بعضی سؤال‌ها انگلیسی‌اند و باید معنی فارسی را پیدا کنی، بعضی فارسی‌اند و باید کلمهٔ انگلیسی را پیدا کنی.</li>
    <li>گزینه‌های غلط شبیه جواب درست انتخاب شده‌اند.</li>
    <li>مثل کنکور نمرهٔ منفی دارد: هر سه جواب غلط، یک جواب درست را پاک می‌کند. اگر مطمئن نیستی، بگذار وقت تمام شود.</li></ul>
-   <div class="seg" id="eN" style="margin-bottom:12px"><button data-n="30">۳۰ سؤال</button><button data-n="50">۵۰ سؤال</button><button data-n="100">۱۰۰ سؤال</button></div>
+   <div class="dir" style="text-align:right;margin-bottom:6px">تعداد سؤال</div><div class="seg" id="eN" style="margin-bottom:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))"><button data-n="30">۳۰</button><button data-n="50">۵۰</button><button data-n="100">۱۰۰</button><button data-n="500">۵۰۰</button></div>
    <button class="btn go" id="eGo" style="width:100%">شروع امتحان</button>
    ${b?`<p class="best">بهترین نمرهٔ تو: ${fa(b)}٪</p>`:''}</div>`;
   const n=st.exN||30;
