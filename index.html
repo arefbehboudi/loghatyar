@@ -27,13 +27,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .garden{position:relative;height:clamp(190px,34vh,260px);margin:0 -16px;overflow:hidden}
 .garden canvas{position:absolute;inset:0;width:100%;height:100%}
 .gtxt{position:absolute;top:14px;right:18px;left:18px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
-h1{margin:0;font-size:34px;line-height:1.05;font-weight:800;color:light-dark(#173222,#f2fbf4)}
-.gtxt p{margin:4px 0 0;font-size:14px;color:light-dark(#2b4a36,#cfe3d5)}
+h1{margin:0;font-size:34px;line-height:1.05;font-weight:800;color:#173222}
+.gtxt p{margin:4px 0 0;font-size:14px;color:#2b4a36}
 .count{background:rgba(255,255,255,.88);border-radius:14px;padding:6px 12px;text-align:center;line-height:1.3;color:#173222;box-shadow:0 4px 14px -6px rgba(0,0,0,.3)}
 .count b{display:block;font-size:24px;font-weight:800;color:#c2335f}
 .count span{font-size:13px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--leafsoft);padding:5px;border-radius:16px;margin:-22px 0 16px;position:relative;z-index:2;box-shadow:var(--shadow)}
-.tabs a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:17px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--leafsoft);padding:5px;border-radius:16px;margin:-22px 0 16px;position:relative;z-index:2;box-shadow:var(--shadow)}
+.tabs a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:16px}
 .tabs a.on{background:var(--card);color:var(--leaf);box-shadow:0 2px 8px -3px rgba(0,0,0,.25)}
 .tabs svg{width:22px;height:22px}
 .lessons{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;scrollbar-width:none}
@@ -77,6 +77,32 @@ h1{margin:0;font-size:34px;line-height:1.05;font-weight:800;color:light-dark(#17
 .done .big{font-family:Vazirmatn,sans-serif;font-weight:800;color:var(--leaf)}
 .miss{margin-top:16px;text-align:right}
 .empty{color:var(--muted);text-align:center;padding:20px}
+.ex-top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);margin-bottom:8px;gap:8px}
+.ex-top b{color:var(--ink);font-size:16px}
+.clock{display:inline-flex;align-items:center;gap:6px;background:var(--leafsoft);border-radius:10px;padding:4px 10px;font-weight:700;color:var(--ink)}
+.timer{height:10px;background:var(--leafsoft);border-radius:10px;overflow:hidden;margin-bottom:12px}
+.timer s{display:block;height:100%;width:100%;background:var(--leaf);text-decoration:none;transform-origin:right;}
+.timer.low s{background:var(--petal)}
+.q{background:var(--card);border-radius:26px;box-shadow:var(--shadow);padding:22px 18px;text-align:center;margin-bottom:12px}
+.q .dir{font-size:14px;color:var(--muted)}
+.q .big{margin:10px 0 4px}
+.q .big.fa{font-family:Vazirmatn,sans-serif;font-weight:800;font-size:clamp(32px,9vw,46px)}
+.opts{display:grid;gap:10px}
+.opt{border:0;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);border-radius:16px;min-height:58px;padding:10px 14px;display:flex;align-items:center;gap:12px;font-size:18px;text-align:right}
+.opt .en{font-size:21px;font-weight:600}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;background:var(--leafsoft);display:grid;place-items:center;font-size:14px;font-weight:700}
+.opt.right{box-shadow:inset 0 0 0 3px var(--leaf);background:var(--leafsoft)}
+.opt.wrong{box-shadow:inset 0 0 0 3px var(--petal)}
+.opt[disabled]{cursor:default}
+.rules{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:8px;text-align:right}
+.rules li{display:flex;gap:10px;align-items:flex-start}
+.rules li::before{content:"";flex:none;width:10px;height:10px;margin-top:8px;border-radius:50%;background:var(--petal)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.grid3 div{background:var(--leafsoft);border-radius:14px;padding:8px 4px;text-align:center;line-height:1.3}
+.grid3 b{display:block;font-size:22px}
+.grid3 span{font-size:13px;color:var(--muted)}
+.pct{font-size:clamp(52px,16vw,72px);font-weight:800;line-height:1;color:var(--leaf);margin:6px 0}
+.best{font-size:14px;color:var(--muted)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -90,6 +116,7 @@ h1{margin:0;font-size:34px;line-height:1.05;font-weight:800;color:light-dark(#17
  <nav class="tabs">
   <a href="#learn" id="tLearn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/></svg>یادگیری</a>
   <a href="#practice" id="tPrac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>تمرین</a>
+  <a href="#exam" id="tExam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>امتحان</a>
  </nav>
  <div class="lessons" id="lessons" aria-label="درس‌ها"></div>
 
@@ -101,6 +128,8 @@ h1{margin:0;font-size:34px;line-height:1.05;font-weight:800;color:light-dark(#17
   <ul class="list" id="list"></ul>
   <button class="btn go" id="toPrac" style="width:100%;margin-top:16px">این درس را تمرین کن</button>
  </section>
+
+ <section id="exam" hidden><div id="eBox"></div></section>
 
  <section id="practice" hidden>
   <div class="bar"><h2 id="pTitle"></h2>
@@ -269,13 +298,95 @@ document.addEventListener('keydown',e=>{if(view!=='practice'||!deck.length||pos>
   if(!revealed&&(e.key==='ArrowRight'||e.key==='y'))mark(true);
   else if(revealed&&e.key==='ArrowLeft')mark(false)});
 
+/* ---- exam ---- */
+const EX_POOL=W.filter(w=>w[0]<=30),SEC=7;
+let ex=null,tick=null;
+const best=()=>st.best||null;
+function examIntro(){
+  clearInterval(tick);ex=null;
+  const b=best();
+  $('#eBox').innerHTML=`<div class="q"><h2 style="margin:0;font-size:24px">امتحان ۳۰ درس اول</h2>
+   <p class="dir" style="margin:4px 0 0">${fa(600)} لغت، سؤال‌ها تصادفی</p>
+   <ul class="rules"><li>برای هر سؤال فقط ${fa(SEC)} ثانیه وقت داری.</li>
+   <li>بعضی سؤال‌ها انگلیسی‌اند و باید معنی فارسی را پیدا کنی، بعضی فارسی‌اند و باید کلمهٔ انگلیسی را پیدا کنی.</li>
+   <li>گزینه‌های غلط شبیه جواب درست انتخاب شده‌اند.</li>
+   <li>مثل کنکور نمرهٔ منفی دارد: هر سه جواب غلط، یک جواب درست را پاک می‌کند. اگر مطمئن نیستی، بگذار وقت تمام شود.</li></ul>
+   <div class="seg" id="eN" style="margin-bottom:12px"><button data-n="30">۳۰ سؤال</button><button data-n="50">۵۰ سؤال</button><button data-n="100">۱۰۰ سؤال</button></div>
+   <button class="btn go" id="eGo" style="width:100%">شروع امتحان</button>
+   ${b?`<p class="best">بهترین نمرهٔ تو: ${fa(b)}٪</p>`:''}</div>`;
+  const n=st.exN||30;
+  document.querySelectorAll('#eN button').forEach(x=>{x.classList.toggle('on',+x.dataset.n===n);x.onclick=()=>{st.exN=+x.dataset.n;save();examIntro()}});
+  $('#eGo').onclick=startExam;
+}
+function similar(w,toEn){
+  const key=toEn?w[1].toLowerCase():w[2];
+  const score=d=>{if(toEn){const e=d[1].toLowerCase();let s=0;if(e[0]===key[0])s+=3;if(e.slice(0,2)===key.slice(0,2))s+=2;s-=Math.abs(e.length-key.length)*.5;return s+Math.random()*2}
+    return (Math.abs(d[0]-w[0])<=2?3:0)+(d[2].length===key.length?1:0)+Math.random()*2};
+  const cand=EX_POOL.filter(d=>d!==w&&d[2]!==w[2]&&d[1]!==w[1]).map(d=>[score(d),d]).sort((x,y)=>y[0]-x[0]).slice(0,10).map(x=>x[1]);
+  return shuffle(cand).slice(0,3);
+}
+function startExam(){
+  const n=st.exN||30;
+  ex={qs:shuffle(EX_POOL.slice()).slice(0,n).map(w=>{const toEn=Math.random()<.45;return{w,toEn,opts:shuffle([w,...similar(w,toEn)]),res:null}}),i:0,t0:Date.now()};
+  showQ();
+}
+function fmt(ms){const s=Math.floor(ms/1000);return fa(Math.floor(s/60))+':'+fa(s%60).padStart(2,'۰')}
+function showQ(){
+  clearInterval(tick);
+  if(ex.i>=ex.qs.length){examEnd();return}
+  const q=ex.qs[ex.i],w=q.w,c=ex.qs.filter(x=>x.res==='ok').length;
+  $('#eBox').innerHTML=`<div class="ex-top"><span>سؤال <b>${fa(ex.i+1)}</b> از ${fa(ex.qs.length)}</span><span class="clock" id="eClk">${fmt(Date.now()-ex.t0)}</span><span>درست: <b>${fa(c)}</b></span></div>
+   <div class="timer" id="eTm"><s id="eBar"></s></div>
+   <div class="q"><div class="dir">${q.toEn?'کلمهٔ انگلیسی این معنی کدام است؟':'معنی این کلمه کدام است؟'}</div>
+   <div class="big ${q.toEn?'fa':'en'}">${esc(q.toEn?w[2]:w[1])}</div></div>
+   <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${fa(i+1)}</span><span class="${q.toEn?'en':''}">${esc(q.toEn?o[1]:o[2])}</span></button>`).join('')}</div>
+   <button class="btn soft" id="eQuit" style="width:100%;margin-top:14px">پایان امتحان</button>`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answerQ(+b.dataset.i));
+  $('#eQuit').onclick=()=>{ex.qs=ex.qs.slice(0,ex.i);examEnd()};
+  const start=performance.now(),bar=$('#eBar'),tm=$('#eTm');
+  tick=setInterval(()=>{const left=1-(performance.now()-start)/(SEC*1000);
+    bar.style.transform=`scaleX(${Math.max(0,left)})`;tm.classList.toggle('low',left<.35);
+    const ck=$('#eClk');if(ck)ck.textContent=fmt(Date.now()-ex.t0);
+    if(left<=0)answerQ(-1)},50);
+}
+function answerQ(i){
+  clearInterval(tick);
+  const q=ex.qs[ex.i];if(q.res)return;
+  const ci=q.opts.indexOf(q.w),btns=document.querySelectorAll('.opt');
+  btns.forEach(b=>b.disabled=true);btns[ci].classList.add('right');
+  if(i===-1)q.res='blank';else if(i===ci)q.res='ok';else{q.res='bad';btns[i].classList.add('wrong')}
+  if(q.res==='ok')st.k[q.w[1]]=1;else if(q.res==='bad')st.k[q.w[1]]=0;
+  save();
+  setTimeout(()=>{ex.i++;showQ()},q.res==='ok'?600:1500);
+}
+function examEnd(){
+  clearInterval(tick);
+  const qs=ex.qs,n=qs.length||1,ok=qs.filter(q=>q.res==='ok').length,bad=qs.filter(q=>q.res==='bad').length,blank=qs.filter(q=>q.res==='blank').length;
+  const pct=Math.max(-33,Math.round((3*ok-bad)/(3*n)*100));
+  const isBest=qs.length>=30&&(!st.best||pct>st.best);if(isBest){st.best=pct}save();
+  drawGarden();renderLessons();
+  const msg=pct>=85?'فوق‌العاده! این ۳۰ درس را واقعاً بلدی.':pct>=60?'خیلی خوب. چند لغت مانده تا عالی شوی.':pct>=35?'بد نیست. لغت‌های غلط را تمرین کن و دوباره امتحان بده.':'هنوز جای کار دارد. اول درس‌ها را مرور کن.';
+  const wrong=qs.filter(q=>q.res!=='ok').map(q=>q.w);
+  $('#eBox').innerHTML=`<div class="q"><div class="dir">نمرهٔ تو${isBest?'، رکورد تازه!':''}</div><div class="pct">${fa(pct)}٪</div><p style="margin:6px 0">${msg}</p>
+   <div class="grid3"><div><b>${fa(ok)}</b><span>درست</span></div><div><b>${fa(bad)}</b><span>غلط</span></div><div><b>${fa(blank)}</b><span>بی‌جواب</span></div></div>
+   <p class="best">زمان: ${fmt(Date.now()-ex.t0)}${st.best!=null?` · بهترین نمره: ${fa(st.best)}٪`:''}</p>
+   <div class="acts"><button class="btn go" id="eAgain">امتحان دوباره</button><button class="btn soft" id="eMiss">تمرین غلط‌ها</button></div></div>
+   ${wrong.length?`<div class="miss"><h2 style="font-size:18px">لغت‌هایی که بلد نبودی</h2><ul class="list">${wrong.map(w=>`<li class="w" data-say="${esc(w[1])}"><span class="t"><span class="e en">${esc(w[1])}</span><span class="f">${esc(w[2])}</span></span><span class="spk">${SPK}</span></li>`).join('')}</ul></div>`:''}`;
+  $('#eAgain').onclick=startExam;
+  $('#eMiss').onclick=()=>{qs.forEach(q=>{if(q.res==='blank')st.k[q.w[1]]=0});st.src='miss';save();location.hash='practice'};
+  $('#eBox').querySelectorAll('[data-say]').forEach(li=>li.onclick=()=>speak(li.dataset.say));
+  ex.qs=[];
+}
+document.addEventListener('keydown',e=>{if(view!=='exam'||!ex||ex.i>=ex.qs.length)return;const i='1234۱۲۳۴'.indexOf(e.key);if(i>=0){const b=document.querySelectorAll('.opt')[i%4];b&&!b.disabled&&b.click()}});
+
 /* ---- views ---- */
 let view='learn';
 function route(){
-  view=location.hash==='#practice'?'practice':'learn';stopAll();
-  $('#learn').hidden=view!=='learn';$('#practice').hidden=view!=='practice';
-  $('#tLearn').classList.toggle('on',view==='learn');$('#tPrac').classList.toggle('on',view==='practice');
-  if(view==='practice')newDeck();else renderLearn();
+  view=location.hash==='#practice'?'practice':location.hash==='#exam'?'exam':'learn';stopAll();clearInterval(tick);
+  $('#learn').hidden=view!=='learn';$('#practice').hidden=view!=='practice';$('#exam').hidden=view!=='exam';$('#lessons').hidden=view==='exam';
+  $('#tLearn').classList.toggle('on',view==='learn');$('#tPrac').classList.toggle('on',view==='practice');$('#tExam').classList.toggle('on',view==='exam');
+  if(view==='practice')newDeck();else if(view==='exam')examIntro();else renderLearn();
+  requestAnimationFrame(()=>window.scrollTo(0,0));
 }
 window.addEventListener('hashchange',route);
 renderLessons();route();scrollLesson();
